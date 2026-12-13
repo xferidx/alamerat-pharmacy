@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيدلية الأميرات | Al-Amirat Pharmacy — كربلاء</title>
+<meta name="description" content="صيدلية الأميرات في كربلاء — أدوية أصلية ومنتجات عناية وتجميل، توصيل سريع لجميع مناطق كربلاء.">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1a3a; --navy2:#11265a; --deep:#060f24;
+  --teal:#5ee6c8; --sky:#4fa8ff; --mint:#a7f3d0;
+  --glass:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12);
+  --text:#e8f1ff; --muted:#9fb3d6;
+  --grad:linear-gradient(135deg,#5ee6c8 0%,#4fa8ff 100%);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+main,footer,.marquee-sec{overflow-x:clip}
+body{overflow-x:clip;font-family:'Tajawal','Cairo',system-ui,sans-serif;background:var(--deep);color:var(--text);overflow-x:hidden;line-height:1.7}
+h1,h2,h3,h4,.btn,.brand-name{font-family:'Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1200px,92%);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Preloader ---------- */
+#loader{position:fixed;inset:0;z-index:999;background:var(--deep);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ring{position:relative;width:150px;height:150px}
+#loader img{width:150px;height:150px;border-radius:50%;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+#loader .ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid transparent;border-top-color:var(--teal);border-left-color:var(--sky);animation:spin 1s linear infinite}
+#loader p{margin-top:28px;text-align:center;font-family:'Cairo';font-weight:700;letter-spacing:.5px;color:var(--muted)}
+@keyframes grow{from{transform:scale(.3) rotate(-20deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Background ---------- */
+#bg{position:fixed;inset:0;z-index:-2}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.blob.b1{width:520px;height:520px;background:#1c4fd8;top:-120px;right:-120px}
+.blob.b2{width:440px;height:440px;background:#12a594;bottom:-140px;left:-100px;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;background:#6d28d9;top:40%;left:40%;opacity:.22;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.1)}66%{transform:translate(-40px,50px) scale(.95)}}
+#cursorGlow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(94,230,200,.16),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:14px;inset-inline:0;z-index:50;transition:top .3s}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px 10px 18px;border-radius:999px;background:rgba(11,26,58,.55);border:1px solid var(--stroke);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cairo';font-weight:800}
+.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(94,230,200,.35)}
+.logo small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;line-height:1}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;font-weight:600;color:var(--muted);transition:.25s}
+.links a:hover{color:#fff;background:var(--glass)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--stroke);position:relative;transition:.25s}
+.icon-btn:hover{background:rgba(94,230,200,.15);transform:translateY(-2px)}
+.icon-btn svg{width:20px;height:20px}
+.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--grad);color:var(--navy);font-size:.72rem;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.badge.show{transform:scale(1)}
+.badge.bump{animation:bump .45s}
+@keyframes bump{50%{transform:scale(1.5)}}
+#menuBtn{display:none}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s;position:relative;overflow:hidden}
+.btn-primary{background:var(--grad);color:var(--navy);box-shadow:0 10px 30px rgba(94,230,200,.35)}
+.btn-primary:hover{box-shadow:0 14px 44px rgba(94,230,200,.55)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(120%);transition:transform .7s}
+.btn-primary:hover::after{transform:translateX(-120%)}
+.btn-ghost{border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--teal)}
+.btn svg{width:20px;height:20px}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(94,230,200,.1);border:1px solid rgba(94,230,200,.3);color:var(--mint);font-weight:700;font-size:.9rem}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(94,230,200,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(94,230,200,0)}100%{box-shadow:0 0 0 0 rgba(94,230,200,0)}}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);line-height:1.2;font-weight:900;margin:22px 0 14px}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(40px) rotateX(60deg);filter:blur(8px)}
+.loaded .hero h1 .word{animation:wordIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.typed-wrap{font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--muted);min-height:2.2em;font-weight:500}
+.typed{color:#fff;font-weight:700;border-left:3px solid var(--teal);padding-left:4px;animation:caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:560px;margin:10px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:44px;flex-wrap:wrap}
+.stat b{display:block;font-family:'Cairo';font-size:2.1rem;font-weight:900;line-height:1}
+.stat span{color:var(--muted);font-size:.92rem}
+
+.owner-wrap{position:relative;display:grid;place-items:center;perspective:1200px}
+.owner-card{position:relative;width:min(440px,100%);aspect-ratio:4/5;border-radius:220px 220px 36px 36px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(94,230,200,.06);transform-style:preserve-3d;transition:transform .2s ease-out;background:var(--navy2)}
+.owner-card img{width:100%;height:100%;object-fit:cover;object-position:center 15%;transform:scale(1.08);transition:transform 1.2s}
+.loaded .owner-card img{transform:scale(1)}
+.owner-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,15,36,.95) 100%)}
+.owner-card .shine{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 45%);mix-blend-mode:overlay;pointer-events:none}
+.owner-name{position:absolute;bottom:22px;inset-inline:22px;z-index:3}
+.owner-name small{color:var(--teal);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.owner-name h3{font-size:1.75rem;font-weight:900;line-height:1.3}
+.owner-name p{color:var(--muted);font-size:.95rem}
+.halo{position:absolute;width:118%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(94,230,200,.25);animation:spin 40s linear infinite}
+.halo::before{content:"";position:absolute;top:8%;left:12%;width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 22px var(--teal)}
+.halo.h2{width:136%;border-color:rgba(79,168,255,.15);animation-duration:60s;animation-direction:reverse}
+.halo.h2::before{background:var(--sky);box-shadow:0 0 22px var(--sky);top:auto;bottom:15%;left:auto;right:6%}
+.float-badge{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:rgba(11,26,58,.72);border:1px solid var(--stroke);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.35);font-weight:700;font-size:.9rem;animation:bob 5s ease-in-out infinite}
+.float-badge .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:var(--navy);font-size:1.2rem}
+.float-badge small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+.fb1{top:8%;right:-6%}
+.fb2{top:46%;left:-12%;animation-delay:-1.6s}
+.fb3{bottom:22%;right:-10%;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:28px;height:46px;border:2px solid var(--stroke);border-radius:20px}
+.scroll-hint::before{content:"";position:absolute;top:8px;left:50%;width:4px;height:9px;margin-left:-2px;border-radius:4px;background:var(--teal);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(16px);opacity:0}}
+
+/* ---------- Sections ---------- */
+section{padding:100px 0;position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 54px}
+.sec-head .pill{margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900;line-height:1.3}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Marquee ---------- */
+.marquee-sec{padding:40px 0;border-block:1px solid var(--stroke);background:rgba(255,255,255,.02)}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:marq 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee.rev .track{animation-direction:reverse;animation-duration:46s}
+.marquee+.marquee{margin-top:18px}
+@keyframes marq{to{transform:translateX(50%)}}
+.brand-chip{padding:14px 30px;border-radius:16px;border:1px solid var(--stroke);background:var(--glass);font-family:'Cairo';font-weight:800;font-size:1.25rem;letter-spacing:.5px;white-space:nowrap;color:#cfe0ff;transition:.3s}
+.brand-chip:hover{color:var(--navy);background:var(--grad);transform:scale(1.06)}
+
+/* ---------- About owner ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--stroke);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.about-photo .stamp{position:absolute;top:20px;left:20px;width:120px;height:120px;border-radius:50%;background:rgba(11,26,58,.75);backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid var(--stroke)}
+.stamp svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.stamp b{font-family:'Cairo';font-size:1.7rem;font-weight:900;color:var(--teal)}
+.about-text h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.3;margin:14px 0}
+.about-text .quote{font-size:1.25rem;font-weight:600;border-right:4px solid var(--teal);padding:6px 18px 6px 0;margin:22px 0;color:#fff;font-family:'Cairo'}
+.about-text p{color:var(--muted);margin-bottom:12px}
+.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.cred{padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--stroke);display:flex;gap:12px;align-items:center;transition:.3s}
+.cred:hover{border-color:rgba(94,230,200,.5);transform:translateY(-4px)}
+.cred .ic{font-size:1.6rem}
+.cred b{display:block;font-family:'Cairo'}
+.cred span{color:var(--muted);font-size:.85rem}
+.signature{font-family:'Cairo';font-size:2rem;font-weight:800;margin-top:24px;opacity:.9}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{padding:26px 14px;border-radius:var(--radius);text-align:center;background:var(--glass);border:1px solid var(--stroke);transition:.35s;cursor:pointer;position:relative;overflow:hidden}
+.cat::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.35s}
+.cat:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.cat:hover::before{opacity:.12}
+.cat .emo{font-size:2.6rem;display:block;margin-bottom:8px;transition:transform .4s}
+.cat:hover .emo{transform:scale(1.2) rotate(-8deg)}
+.cat b{font-family:'Cairo';position:relative}
+.cat span{display:block;color:var(--muted);font-size:.82rem;position:relative}
+
+/* ---------- Shop ---------- */
+.shop-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{padding:9px 18px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);font-weight:700;color:var(--muted);transition:.25s}
+.filter.active,.filter:hover{background:var(--grad);color:var(--navy);border-color:transparent}
+.search{display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);min-width:260px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;padding:12px 0}
+.search svg{width:18px;opacity:.6}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--stroke);padding:16px;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .3s,border-color .3s;transform-style:preserve-3d;position:relative}
+.product:hover{box-shadow:0 30px 60px rgba(0,0,0,.45);border-color:rgba(94,230,200,.4)}
+.product.hide{display:none}
+.product .tag{position:absolute;top:14px;right:14px;z-index:3;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;background:#ff5d7a;color:#fff}
+.product .tag.new{background:var(--teal);color:var(--navy)}
+.fav{position:absolute;top:14px;left:14px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center;transition:.25s}
+.fav.on{color:#ff5d7a;transform:scale(1.15)}
+.pbox{height:190px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px;transform:translateZ(30px)}
+.pbox .box{width:62%;height:74%;border-radius:10px;position:relative;box-shadow:12px 18px 30px rgba(0,0,0,.35),inset -10px 0 0 rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;transform:rotate(-6deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.product:hover .pbox .box{transform:rotate(0) scale(1.08) translateY(-6px)}
+.box .bn{font-family:'Cairo';font-weight:900;font-size:1.25rem;line-height:1.05;letter-spacing:.3px;direction:ltr}
+.box .bs{font-size:.68rem;font-weight:700;opacity:.85;margin-top:4px;direction:ltr}
+.box .stripe{position:absolute;bottom:14%;inset-inline:0;height:8px;opacity:.7}
+.pbox::after{content:"";position:absolute;width:70%;height:18px;bottom:10px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(10px);z-index:-1}
+.product .brand-name{font-size:.78rem;color:var(--teal);font-weight:800;letter-spacing:.5px}
+.product h4{font-size:1.02rem;font-weight:700;margin:2px 0 6px;line-height:1.45}
+.product .desc{color:var(--muted);font-size:.84rem;flex:1}
+.stars{color:#ffc94d;font-size:.85rem;letter-spacing:1px;margin:6px 0}
+.stars span{color:var(--muted);margin-inline-start:4px;letter-spacing:0}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price b{font-family:'Cairo';font-size:1.2rem;font-weight:900}
+.price small{color:var(--muted);font-size:.75rem}
+.price del{color:#8193b6;font-size:.82rem;display:block;line-height:1}
+.add{width:44px;height:44px;border-radius:14px;background:var(--grad);color:var(--navy);display:grid;place-items:center;transition:.3s;box-shadow:0 8px 20px rgba(94,230,200,.3)}
+.add:hover{transform:rotate(90deg) scale(1.1)}
+.add.ok{background:#22c55e;color:#fff;transform:rotate(0)}
+.add svg{width:20px;height:20px}
+.empty{text-align:center;color:var(--muted);padding:40px;display:none}
+.fly{position:fixed;z-index:200;width:40px;height:40px;border-radius:50%;background:var(--grad);pointer-events:none;box-shadow:0 0 30px var(--teal);transition:all .8s cubic-bezier(.5,-.3,.7,1)}
+
+/* ---------- Services ---------- */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{padding:30px 24px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--stroke);position:relative;overflow:hidden;transition:.35s}
+.svc::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:var(--grad);filter:blur(60px);opacity:0;top:-100px;left:-60px;transition:.5s}
+.svc:hover{transform:translateY(-8px)}
+.svc:hover::before{opacity:.35}
+.svc .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:rgba(94,230,200,.12);border:1px solid rgba(94,230,200,.25);margin-bottom:18px;position:relative}
+.svc h3{font-size:1.2rem;font-weight:800;position:relative}
+.svc p{color:var(--muted);font-size:.93rem;position:relative}
+
+/* ---------- Ask pharmacist ---------- */
+.ask{border-radius:36px;padding:60px;background:linear-gradient(135deg,rgba(28,79,216,.35),rgba(18,165,148,.25));border:1px solid var(--stroke);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.ask::before{content:"💊";position:absolute;font-size:16rem;opacity:.06;left:-40px;bottom:-80px;transform:rotate(-25deg)}
+.ask h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;line-height:1.3}
+.ask p{color:#cfe0ff;margin:12px 0 24px}
+.chat{background:rgba(6,15,36,.6);border:1px solid var(--stroke);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:260px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.92rem;opacity:0;transform:translateY(10px);transition:.5s}
+.msg.in{opacity:1;transform:none}
+.msg.me{align-self:flex-start;background:var(--glass);border:1px solid var(--stroke);border-bottom-right-radius:4px}
+.msg.ph{align-self:flex-end;background:var(--grad);color:var(--navy);font-weight:600;border-bottom-left-radius:4px}
+.typing{align-self:flex-end;display:none;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(94,230,200,.2)}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{50%{transform:translateY(-5px);opacity:.4}}
+
+/* ---------- Testimonials ---------- */
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{padding:28px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--stroke)}
+.testi p{color:#d7e4ff;margin:12px 0 18px}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:var(--navy);font-weight:900;font-family:'Cairo'}
+.who b{display:block;font-family:'Cairo'}
+.who span{color:var(--muted);font-size:.82rem}
+
+/* ---------- Delivery ---------- */
+.delivery{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.map{aspect-ratio:1.2;border-radius:30px;border:1px solid var(--stroke);background:radial-gradient(circle at 50% 50%,rgba(94,230,200,.12),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 40px);position:relative;overflow:hidden}
+.map .center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:url(assets/logo.png) center/cover;box-shadow:0 0 0 6px rgba(94,230,200,.25)}
+.map .wave{position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:2px solid var(--teal);animation:wave 3s infinite}
+.map .wave:nth-child(2){animation-delay:1s}.map .wave:nth-child(3){animation-delay:2s}
+@keyframes wave{to{transform:scale(6);opacity:0}}
+.map .zone{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(11,26,58,.85);border:1px solid var(--stroke);font-size:.8rem;font-weight:700;white-space:nowrap}
+.map .zone::before{content:"📍 "}
+.scooter{position:absolute;font-size:2rem;offset-path:path("M 60 300 C 150 120, 350 80, 470 220 S 380 420, 160 380");animation:ride 9s linear infinite}
+@keyframes ride{to{offset-distance:100%}}
+.steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.step{display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--stroke)}
+.step .n{width:42px;height:42px;flex:none;border-radius:12px;background:var(--grad);color:var(--navy);display:grid;place-items:center;font-weight:900;font-family:'Cairo'}
+.step span{color:var(--muted);font-size:.9rem;display:block}
+
+/* ---------- Footer ---------- */
+footer{padding:70px 0 30px;border-top:1px solid var(--stroke);background:rgba(0,0,0,.25);margin-top:40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{font-weight:800;margin-bottom:12px}
+.foot a,.foot p{color:var(--muted);display:block;margin-bottom:6px;font-size:.93rem}
+.foot a:hover{color:var(--teal)}
+.socials{display:flex;gap:10px;margin-top:14px}
+.socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--stroke);transition:.3s}
+.socials a:hover{background:var(--grad);color:var(--navy);transform:translateY(-4px)}
+.socials svg{width:20px;height:20px}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px;padding-top:20px;border-top:1px solid var(--stroke)}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:90;opacity:0;visibility:hidden;transition:.35s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,100%);z-index:100;background:linear-gradient(180deg,#0e2047,#081631);border-right:1px solid var(--stroke);transform:translateX(-105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--stroke)}
+.drawer-head h3{font-weight:900}
+.items{flex:1;overflow:auto;padding:16px 22px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--stroke);animation:slideIn .4s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}}
+.ci .mini{width:52px;height:52px;border-radius:12px;flex:none;display:grid;place-items:center;font-family:'Cairo';font-weight:900;font-size:.62rem;text-align:center;line-height:1.1;padding:4px;direction:ltr}
+.ci .info{flex:1}
+.ci .info b{display:block;font-size:.92rem;line-height:1.4}
+.ci .info span{color:var(--teal);font-weight:700;font-size:.88rem}
+.qty{display:flex;align-items:center;gap:6px;background:var(--glass);border-radius:999px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);font-weight:900}
+.qty button:hover{background:var(--teal);color:var(--navy)}
+.drawer-foot{padding:22px;border-top:1px solid var(--stroke)}
+.row{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)}
+.row.total{color:#fff;font-family:'Cairo';font-weight:900;font-size:1.3rem}
+.drawer-foot .btn{width:100%;justify-content:center;margin-top:10px}
+.free-bar{height:8px;border-radius:999px;background:var(--glass);overflow:hidden;margin:6px 0 14px}
+.free-bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .6s}
+.free-note{font-size:.85rem;color:var(--mint)}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 10px}
+.cart-empty div{font-size:3.4rem}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);z-index:120;padding:14px 22px;border-radius:16px;background:rgba(11,26,58,.92);border:1px solid rgba(94,230,200,.4);backdrop-filter:blur(12px);font-weight:700;transition:transform .45s cubic-bezier(.3,1.5,.5,1);display:flex;gap:10px;align-items:center}
+.toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:waPulse 2.4s infinite}
+.wa-float svg{width:32px;height:32px;color:#fff}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.demo-ribbon{position:fixed;bottom:24px;left:24px;z-index:80;padding:8px 14px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(255,201,77,.14);border:1px solid rgba(255,201,77,.4);color:#ffd877}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1050px){
+  .products{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .services{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .links{position:fixed;top:84px;inset-inline:4%;flex-direction:column;padding:14px;border-radius:22px;background:rgba(11,26,58,.95);border:1px solid var(--stroke);transform:translateY(-20px);opacity:0;visibility:hidden;transition:.3s}
+  .links.open{transform:none;opacity:1;visibility:visible}
+  #menuBtn{display:grid}
+  .hero-grid,.about-grid,.ask,.delivery{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .owner-wrap{order:-1;margin:10px auto 20px;width:82%}
+  .fb1{right:-8%}.fb2{left:-10%;top:36%}.fb3{right:-8%;bottom:auto;top:62%}
+  .owner-name small{display:none}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .testis{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .ask{padding:34px 22px}
+  .search{min-width:100%}
+}
+@media (max-width:520px){
+  .products{grid-template-columns:repeat(2,1fr);gap:12px}
+  .product{padding:10px}
+  .pbox{height:140px}
+  .box .bn{font-size:.95rem}
+  .product h4{font-size:.9rem}
+  .services{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .creds{grid-template-columns:1fr}
+  .stats{gap:20px}
+  .stat b{font-size:1.7rem}
+  .float-badge{font-size:.75rem;padding:8px 10px}
+  .float-badge .ic{width:30px;height:30px;font-size:1rem}
+  .logo .t small{display:none}
+  .demo-ribbon{display:none}
+  section{padding:70px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero h1 .word{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div><div class="ring"><img src="assets/logo.png" alt=""></div><p>صيدلية الأميرات</p></div></div>
+<canvas id="bg"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="cursorGlow"></div>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo"><img src="assets/logo.png" alt="شعار صيدلية الأميرات"><span class="t">صيدلية الأميرات<small>Al-Amirat Pharmacy · كربلاء</small></span></a>
+    <nav class="links" id="links">
+      <a href="#top">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#shop">المتجر</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#delivery">التوصيل</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> نستقبل طلباتكم الآن — توصيل لكل كربلاء</span>
+      <h1 id="heroTitle"><span class="word">صحتكم</span> <span class="word">وراحتكم</span> <br><span class="word grad-text">أولويتنا</span> <span class="word">💙</span></h1>
+      <div class="typed-wrap">بإشراف الصيدلاني <span class="typed" id="typed"></span></div>
+      <p class="lead">أدوية أصلية ١٠٠٪، منتجات عناية وتجميل من أشهر الماركات العالمية، واستشارة صيدلانية مجانية — كل هذا من صيدلية تثق بها عائلتك.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary magnetic">تسوّق الآن
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <a href="#about" class="btn btn-ghost magnetic">تعرّف على الدكتور عادل</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b><span class="count" data-to="10300" data-short="1">0</span>+</b><span>متابع يثق بنا</span></div>
+        <div class="stat"><b><span class="count" data-to="5000">0</span>+</b><span>منتج أصلي</span></div>
+        <div class="stat"><b><span class="count" data-to="100">0</span>%</b><span>ضمان الأصالة</span></div>
+      </div>
+    </div>
+
+    <div class="owner-wrap">
+      <div class="halo"></div><div class="halo h2"></div>
+      <div class="owner-card" id="ownerCard">
+        <img src="assets/owner.jpg" alt="الصيدلاني عادل أحمد">
+        <div class="shine"></div>
+        <div class="owner-name">
+          <small>✦ المؤسس والصيدلاني المسؤول</small>
+          <h3>د. عادل أحمد</h3>
+          <p>خريج كلية الصيدلة — جامعة بغداد</p>
+        </div>
+      </div>
+      <div class="float-badge fb1"><span class="ic">🎓</span><div>جامعة بغداد<small>كلية الصيدلة</small></div></div>
+      <div class="float-badge fb2"><span class="ic">✓</span><div>أدوية أصلية<small>مضمونة ١٠٠٪</small></div></div>
+      <div class="float-badge fb3"><span class="ic">🛵</span><div>توصيل سريع<small>لجميع مناطق كربلاء</small></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<!-- ================= BRANDS MARQUEE ================= -->
+<div class="marquee-sec">
+  <div class="marquee"><div class="track" id="m1"></div></div>
+  <div class="marquee rev"><div class="track" id="m2"></div></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <img src="assets/owner-portrait.jpg" alt="د. عادل أحمد">
+      <div class="stamp">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text fill="#9fb3d6" font-size="11" font-family="Cairo" font-weight="700" letter-spacing="2"><textPath href="#circ">صيدلاني موثوق • جامعة بغداد • كربلاء •</textPath></text></svg>
+        <b>✦</b>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="pill">👨‍⚕️ تعرّف على المؤسس</span>
+      <h2>الصيدلاني <span class="grad-text">عادل أحمد</span><br>علمٌ وخبرة في خدمتكم</h2>
+      <div class="quote">"الدواء الصحيح يبدأ من شرحٍ صحيح — سؤالك + شرح الصيدلي = دواك أوضح."</div>
+      <p>خريج <b style="color:#fff">كلية الصيدلة – جامعة بغداد</b>، أسّس صيدلية الأميرات في كربلاء لتكون أكثر من مجرد صيدلية: مكان تحصل فيه على الدواء الأصلي، والنصيحة الأمينة، والاهتمام الذي تستحقه عائلتك.</p>
+      <p>يتابع الدكتور عادل بنفسه اختيار كل منتج على الرفوف، ويحرص على أن يخرج كل مراجع وهو يعرف تماماً: متى، وكيف، ولماذا يأخذ دواءه.</p>
+      <div class="creds">
+        <div class="cred"><span class="ic">🎓</span><div><b>جامعة بغداد</b><span>بكالوريوس صيدلة</span></div></div>
+        <div class="cred"><span class="ic">🩺</span><div><b>استشارة مجانية</b><span>حضورياً وعبر واتساب</span></div></div>
+        <div class="cred"><span class="ic">🛡️</span><div><b>مصادر معتمدة</b><span>وكلاء رسميون فقط</span></div></div>
+        <div class="cred"><span class="ic">💙</span><div><b>+10K متابع</b><span>مجتمع يثق بنا</span></div></div>
+      </div>
+      <div class="signature grad-text">د. عادل أحمد</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section id="cats" style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head reveal"><span class="pill">🗂️ الأقسام</span><h2>كل ما تحتاجه <span class="grad-text">تحت سقف واحد</span></h2></div>
+    <div class="cats reveal">
+      <div class="cat" data-go="meds"><span class="emo">💊</span><b>الأدوية</b><span>مسكنات ومضادات</span></div>
+      <div class="cat" data-go="vit"><span class="emo">🍊</span><b>الفيتامينات</b><span>مكملات غذائية</span></div>
+      <div class="cat" data-go="skin"><span class="emo">✨</span><b>العناية بالبشرة</b><span>ماركات فرنسية</span></div>
+      <div class="cat" data-go="baby"><span class="emo">🍼</span><b>الأم والطفل</b><span>حليب وعناية</span></div>
+      <div class="cat" data-go="oral"><span class="emo">🦷</span><b>العناية بالفم</b><span>أسنان وتركيبات</span></div>
+      <div class="cat" data-go="dev"><span class="emo">🩺</span><b>الأجهزة الطبية</b><span>ضغط وسكر</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section id="shop">
+  <div class="container">
+    <div class="sec-head reveal"><span class="pill">🛍️ المتجر</span><h2>منتجات <span class="grad-text">أصلية</span> من أشهر الماركات</h2><p>اطلب بضغطة زر — يصلك الطلب عبر واتساب مباشرةً للصيدلية.</p></div>
+    <div class="shop-bar reveal">
+      <div class="filters" id="filters">
+        <button class="filter active" data-f="all">الكل</button>
+        <button class="filter" data-f="meds">أدوية</button>
+        <button class="filter" data-f="vit">فيتامينات</button>
+        <button class="filter" data-f="skin">بشرة وتجميل</button>
+        <button class="filter" data-f="baby">الأم والطفل</button>
+        <button class="filter" data-f="oral">الفم والأسنان</button>
+        <button class="filter" data-f="dev">أجهزة</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" placeholder="ابحث عن دواء أو ماركة..."></label>
+    </div>
+    <div class="products" id="products"></div>
+    <p class="empty" id="empty">لا توجد نتائج… جرّب اسماً آخر أو راسلنا على واتساب ونوفّره لك 💙</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal"><span class="pill">⚕️ خدماتنا</span><h2>أكثر من صيدلية… <span class="grad-text">رعاية متكاملة</span></h2></div>
+    <div class="services">
+      <div class="svc reveal"><div class="ic">💬</div><h3>استشارة صيدلانية</h3><p>اسأل عن جرعتك، تداخلات الأدوية، أو البديل المناسب — مجاناً.</p></div>
+      <div class="svc reveal"><div class="ic">📸</div><h3>صوّر وصفتك</h3><p>أرسل صورة الوصفة عبر واتساب ونجهّزها لك قبل وصولك.</p></div>
+      <div class="svc reveal"><div class="ic">🩸</div><h3>قياس الضغط والسكر</h3><p>فحص سريع داخل الصيدلية مع متابعة ونصائح.</p></div>
+      <div class="svc reveal"><div class="ic">🛵</div><h3>توصيل سريع</h3><p>لجميع مناطق كربلاء، بتغليف آمن يحافظ على الدواء.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section>
+  <div class="container">
+    <div class="ask reveal">
+      <div>
+        <span class="pill">🧑‍⚕️ اسأل الصيدلي</span>
+        <h2 style="margin-top:14px">سؤالك + شرح الصيدلي<br>= <span class="grad-text">دواك أوضح</span></h2>
+        <p>قبل الأكل لو بعده؟ كم مرة باليوم؟ كم يوم أستمر عليه؟ — لا تخمّن. الدكتور عادل وفريقه يجاوبونك مباشرة.</p>
+        <a class="btn btn-primary magnetic" target="_blank" rel="noopener" href="https://wa.me/9647727711007?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84">اسأل الآن عبر واتساب</a>
+      </div>
+      <div class="chat" id="chat">
+        <div class="msg me">دكتور، دوا الالتهاب آخذه قبل الأكل لو بعده؟</div>
+        <div class="msg ph">بعد الأكل بنص ساعة، ٣ مرات باليوم 👌</div>
+        <div class="msg me">وكم يوم أستمر عليه؟</div>
+        <div class="msg ph">كمّل الكورس كامل ٧ أيام حتى لو تحسنت 💙</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal"><span class="pill">⭐ آراء زبائننا</span><h2>ثقة <span class="grad-text">آلاف العوائل</span> في كربلاء</h2></div>
+    <div class="testis">
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>أفضل صيدلية تعاملت وياها، الدكتور عادل يشرح كل شي بهدوء وصبر، والأدوية أصلية.</p><div class="who"><div class="av">م</div><div><b>أم محمد</b><span>حي الحسين</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>طلبت حليب الطفل بالليل ووصل خلال وقت قصير. خدمة توصيل ممتازة الله يوفقكم.</p><div class="who"><div class="av">ع</div><div><b>علي حسن</b><span>حي العباس</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>منتجات البشرة كلها أصلية وبأسعار مناسبة، ونصيحة الصيدلي فرقت وياي كلش.</p><div class="who"><div class="av">ز</div><div><b>زينب</b><span>حي الموظفين</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERY ================= -->
+<section id="delivery">
+  <div class="container delivery">
+    <div class="reveal">
+      <span class="pill">🛵 التوصيل</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;line-height:1.3;margin:14px 0">نوصلك <span class="grad-text">لباب البيت</span><br>بكل مناطق كربلاء</h2>
+      <div class="steps">
+        <div class="step"><div class="n">١</div><div><b>اختر منتجاتك</b><span>أضفها للسلة من المتجر</span></div></div>
+        <div class="step"><div class="n">٢</div><div><b>أرسل الطلب عبر واتساب</b><span>رسالة جاهزة بكل التفاصيل</span></div></div>
+        <div class="step"><div class="n">٣</div><div><b>استلم طلبك</b><span>الدفع عند الاستلام</span></div></div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+      <div class="center"></div>
+      <div class="scooter">🛵</div>
+      <span class="zone" style="top:12%;right:10%">حي الحسين</span>
+      <span class="zone" style="top:22%;left:8%">حي العباس</span>
+      <span class="zone" style="bottom:28%;right:6%">حي الموظفين</span>
+      <span class="zone" style="bottom:12%;left:14%">حي النقيب</span>
+      <span class="zone" style="top:60%;left:4%">حي رمضان</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="container foot">
+    <div>
+      <a href="#top" class="logo" style="margin-bottom:14px"><img src="assets/logo.png" alt=""><span>صيدلية الأميرات<small>Al-Amirat Pharmacy</small></span></a>
+      <p>أدوية أصلية ومنتجات عناية وتجميل، بإشراف الصيدلاني عادل أحمد — خريج كلية الصيدلة، جامعة بغداد.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/alamerat_pharmacy_karbala/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://wa.me/9647727711007" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2C16.7 2.1 15.6 2 14.4 2 11.8 2 10 3.6 10 6.4V8H7v3.6h3V22h4V11.6h3l.5-3.6H14z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>روابط</h4><a href="#shop">المتجر</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#delivery">التوصيل</a></div>
+    <div><h4>الأقسام</h4><a href="#shop">الأدوية</a><a href="#shop">الفيتامينات</a><a href="#shop">العناية بالبشرة</a><a href="#shop">الأم والطفل</a></div>
+    <div><h4>تواصل</h4><p>📍 كربلاء المقدسة، العراق</p><p dir="ltr" style="text-align:right">📞 0772 771 1007</p><p>🕘 يومياً — حتى منتصف الليل</p></div>
+  </div>
+  <div class="container copy">© <span id="yr"></span> صيدلية الأميرات — كربلاء. جميع الحقوق محفوظة.</div>
+</footer>
+
+<!-- Cart -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سلة التسوق">
+  <div class="drawer-head"><h3>🛒 سلة التسوق</h3><button class="icon-btn" id="closeCart" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot" id="dfoot">
+    <div class="free-note" id="freeNote"></div>
+    <div class="free-bar"><i id="freeBar"></i></div>
+    <div class="row"><span>المجموع الفرعي</span><span id="sub">0</span></div>
+    <div class="row"><span>التوصيل</span><span id="ship">0</span></div>
+    <div class="row total"><span>الإجمالي</span><span id="tot">0</span></div>
+    <button class="btn btn-primary" id="checkout"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> إرسال الطلب عبر واتساب</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><span>✅</span><span id="toastTxt"></span></div>
+<a class="wa-float" href="https://wa.me/9647727711007" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+<div class="demo-ribbon">⚠️ نسخة تجريبية — الأسعار للعرض فقط</div>
+
+<script>
+const WA = '9647727711007';
+const SHIP = 3000, FREE_AT = 50000;
+
+/* ---------- Products (demo data) ---------- */
+const P = [
+ {id:1,cat:'meds',brand:'Panadol',name:'بنادول أدفانس 500 ملغ',desc:'مسكن للألم وخافض للحرارة — 24 قرص',price:3500,old:4500,c1:'#e11d48',c2:'#fff',fg:'#fff',sub:'Advance 500mg',r:4.9,n:312,tag:'خصم'},
+ {id:2,cat:'meds',brand:'Brufen',name:'بروفين 400 ملغ',desc:'مضاد للالتهاب ومسكن — 30 قرص',price:4000,c1:'#f8fafc',c2:'#db2777',fg:'#be185d',sub:'Ibuprofen 400mg',r:4.8,n:201},
+ {id:3,cat:'meds',brand:'Augmentin',name:'أوگمنتين 1 غم',desc:'مضاد حيوي واسع الطيف — 14 قرص (بوصفة)',price:12000,c1:'#ffffff',c2:'#16a34a',fg:'#15803d',sub:'1g · 14 tabs',r:4.9,n:154},
+ {id:4,cat:'meds',brand:'Nexium',name:'نيكسيوم 40 ملغ',desc:'لعلاج حموضة المعدة والارتجاع — 14 قرص',price:15000,c1:'#7c3aed',c2:'#f5d0fe',fg:'#fff',sub:'Esomeprazole 40mg',r:4.7,n:98},
+ {id:5,cat:'meds',brand:'Claritine',name:'كلاريتين 10 ملغ',desc:'مضاد للحساسية بدون نعاس — 10 أقراص',price:5500,c1:'#0ea5e9',c2:'#fff',fg:'#fff',sub:'Loratadine 10mg',r:4.6,n:77,tag:'جديد'},
+ {id:6,cat:'vit',brand:'Centrum',name:'سنتروم للبالغين',desc:'فيتامينات ومعادن متعددة — 30 قرص',price:18000,old:22000,c1:'#1e293b',c2:'#f59e0b',fg:'#fbbf24',sub:'A to Zinc',r:4.9,n:260,tag:'خصم'},
+ {id:7,cat:'vit',brand:'Solgar',name:'سولگار فيتامين D3',desc:'5000 وحدة دولية — 120 كبسولة',price:22000,c1:'#fbbf24',c2:'#78350f',fg:'#78350f',sub:'Vitamin D3 5000IU',r:4.8,n:143},
+ {id:8,cat:'vit',brand:'Omega 3',name:'أوميغا 3 زيت السمك',desc:'لصحة القلب والدماغ — 60 كبسولة',price:16000,c1:'#0369a1',c2:'#7dd3fc',fg:'#fff',sub:'Fish Oil 1000mg',r:4.7,n:88},
+ {id:9,cat:'skin',brand:'VICHY',name:'فيشي ميناريل 89',desc:'سيروم مقوّي ومرطب للبشرة — 50 مل',price:38000,c1:'#0c4a6e',c2:'#38bdf8',fg:'#fff',sub:'Minéral 89',r:4.9,n:189,tag:'الأكثر مبيعاً'},
+ {id:10,cat:'skin',brand:'La Roche-Posay',name:'لاروش بوزيه أنثيليوس SPF50+',desc:'واقي شمس خفيف للوجه — 50 مل',price:32000,c1:'#ffffff',c2:'#2563eb',fg:'#1d4ed8',sub:'Anthelios UVMune',r:4.9,n:221},
+ {id:11,cat:'skin',brand:'CeraVe',name:'سيرافي غسول مرطب',desc:'للبشرة العادية والجافة — 236 مل',price:21000,c1:'#f8fafc',c2:'#0284c7',fg:'#0369a1',sub:'Hydrating Cleanser',r:4.8,n:304},
+ {id:12,cat:'skin',brand:'Bioderma',name:'بيوديرما سنسيبيو H2O',desc:'ماء ميسيلار للبشرة الحساسة — 250 مل',price:19000,c1:'#fce7f3',c2:'#ec4899',fg:'#be185d',sub:'Sensibio H2O',r:4.8,n:176},
+ {id:13,cat:'skin',brand:'Eucerin',name:'يوسيرين كريم مرطب',desc:'للبشرة الجافة جداً — 75 مل',price:17000,c1:'#ffffff',c2:'#1e40af',fg:'#1e3a8a',sub:'UreaRepair 10%',r:4.6,n:64},
+ {id:14,cat:'baby',brand:'Aptamil',name:'حليب أبتاميل 1',desc:'من الولادة حتى 6 أشهر — 400 غم',price:14000,c1:'#e0f2fe',c2:'#0c4a6e',fg:'#0c4a6e',sub:'Stage 1 · 400g',r:4.9,n:233},
+ {id:15,cat:'baby',brand:"Johnson's",name:'جونسون شامبو الأطفال',desc:'لا دموع بعد اليوم — 500 مل',price:6000,c1:'#fef9c3',c2:'#f472b6',fg:'#db2777',sub:'Baby Shampoo',r:4.7,n:119},
+ {id:16,cat:'baby',brand:'Sebamed',name:'سيباميد كريم الحفاض',desc:'حماية لطيفة لبشرة الطفل — 100 مل',price:9500,c1:'#ffffff',c2:'#0d9488',fg:'#0f766e',sub:'Baby Diaper Rash',r:4.8,n:58,tag:'جديد'},
+ {id:17,cat:'oral',brand:'Corega',name:'كوريگا أقراص تنظيف',desc:'لتنظيف أطقم الأسنان — 30 قرص',price:8000,c1:'#ecfeff',c2:'#16a34a',fg:'#166534',sub:'3 Minute Tabs',r:4.6,n:41},
+ {id:18,cat:'oral',brand:'Sensodyne',name:'سنسوداين معجون أسنان',desc:'للأسنان الحساسة — 75 مل',price:5000,c1:'#7e22ce',c2:'#fff',fg:'#fff',sub:'Repair & Protect',r:4.8,n:167},
+ {id:19,cat:'dev',brand:'OMRON',name:'جهاز ضغط أومرون M3',desc:'قياس دقيق للذراع مع ذاكرة',price:65000,old:75000,c1:'#f1f5f9',c2:'#1e3a8a',fg:'#1e3a8a',sub:'M3 Comfort',r:4.9,n:92,tag:'خصم'},
+ {id:20,cat:'dev',brand:'Accu-Chek',name:'جهاز سكر أكيو-تشيك',desc:'قراءة خلال 4 ثوانٍ + 10 شرائط',price:35000,c1:'#14532d',c2:'#4ade80',fg:'#fff',sub:'Instant',r:4.7,n:73},
+];
+const fmt = n => n.toLocaleString('ar-IQ') + ' د.ع';
+
+/* ---------- Render products ---------- */
+const grid = document.getElementById('products');
+grid.innerHTML = P.map(p => `
+ <article class="product reveal" data-cat="${p.cat}" data-q="${(p.name+' '+p.brand+' '+p.desc).toLowerCase()}">
+  ${p.tag?`<span class="tag ${p.tag==='جديد'?'new':''}">${p.tag}</span>`:''}
+  <button class="fav" aria-label="المفضلة">♥</button>
+  <div class="pbox" style="background:radial-gradient(circle at 50% 40%,${p.c2}33,transparent 70%)">
+    <div class="box" style="background:linear-gradient(150deg,${p.c1},${p.c1} 60%,${p.c2});color:${p.fg}">
+      <div class="bn">${p.brand}</div><div class="bs">${p.sub}</div>
+      <div class="stripe" style="background:${p.c2}"></div>
+    </div>
+  </div>
+  <div class="brand-name">${p.brand.toUpperCase()}</div>
+  <h4>${p.name}</h4>
+  <div class="desc">${p.desc}</div>
+  <div class="stars">${'★'.repeat(Math.round(p.r))}<span>${p.r} (${p.n})</span></div>
+  <div class="price-row">
+    <div class="price">${p.old?`<del>${fmt(p.old)}</del>`:''}<b>${p.price.toLocaleString('ar-IQ')}</b> <small>د.ع</small></div>
+    <button class="add" data-id="${p.id}" aria-label="أضف للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+ </article>`).join('');
+
+/* ---------- Marquee ---------- */
+const brands = ['VICHY','La Roche-Posay','CeraVe','Bioderma','Eucerin','Avène','Panadol','Centrum','Solgar','Aptamil','Sebamed',"Johnson's",'Sensodyne','Corega','OMRON','Accu-Chek','Nexium','Augmentin'];
+const chips = a => a.map(b=>`<span class="brand-chip">${b}</span>`).join('');
+document.getElementById('m1').innerHTML = chips(brands)+chips(brands);
+const rb=[...brands].reverse();
+document.getElementById('m2').innerHTML = chips(rb)+chips(rb);
+
+/* ---------- Filters & search ---------- */
+let curF='all';
+function applyFilter(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('.product').forEach(el=>{
+    const ok=(curF==='all'||el.dataset.cat===curF)&&(!q||el.dataset.q.includes(q));
+    el.classList.toggle('hide',!ok); if(ok){shown++;el.classList.add('in');}
+  });
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.filter'); if(!b)return;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curF=b.dataset.f; applyFilter();
+});
+document.getElementById('search').addEventListener('input',applyFilter);
+document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelector(`.filter[data-f="${c.dataset.go}"]`).click();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}));
+
+/* ---------- Cart ---------- */
+let cart = JSON.parse(localStorage.getItem('amirat_cart')||'{}');
+const save=()=>localStorage.setItem('amirat_cart',JSON.stringify(cart));
+const countEl=document.getElementById('cartCount');
+function renderCart(){
+  const ids=Object.keys(cart); const items=document.getElementById('items');
+  let sub=0,cnt=0;
+  if(!ids.length){items.innerHTML='<div class="cart-empty"><div>🛍️</div><p>سلتك فارغة… تصفّح المتجر وأضف ما تحتاجه</p></div>';}
+  else items.innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id),q=cart[id];sub+=p.price*q;cnt+=q;
+    return `<div class="ci"><div class="mini" style="background:linear-gradient(150deg,${p.c1},${p.c2});color:${p.fg}">${p.brand}</div>
+    <div class="info"><b>${p.name}</b><span>${fmt(p.price*q)}</span></div>
+    <div class="qty"><button data-d="1" data-id="${id}">+</button><b>${q.toLocaleString('ar-IQ')}</b><button data-d="-1" data-id="${id}">−</button></div></div>`}).join('');
+  ids.forEach(id=>{});
+  const ship=!sub||sub>=FREE_AT?0:SHIP;
+  document.getElementById('sub').textContent=fmt(sub);
+  document.getElementById('ship').textContent=sub&&!ship?'مجاني 🎉':fmt(ship);
+  document.getElementById('tot').textContent=fmt(sub+ship);
+  document.getElementById('freeBar').style.width=Math.min(100,sub/FREE_AT*100)+'%';
+  document.getElementById('freeNote').textContent= sub>=FREE_AT?'🎉 مبروك! حصلت على توصيل مجاني':`أضف ${fmt(FREE_AT-sub)} للحصول على توصيل مجاني`;
+  document.getElementById('dfoot').style.display=ids.length?'block':'none';
+  countEl.textContent=cnt.toLocaleString('ar-IQ'); countEl.classList.toggle('show',cnt>0);
+}
+document.getElementById('items').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-d]'); if(!b)return;
+  cart[b.dataset.id]+= +b.dataset.d; if(cart[b.dataset.id]<=0)delete cart[b.dataset.id];
+  save(); renderCart();
+});
+function toast(t){const el=document.getElementById('toast');document.getElementById('toastTxt').textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+grid.addEventListener('click',e=>{
+  const fav=e.target.closest('.fav'); if(fav){fav.classList.toggle('on');return;}
+  const b=e.target.closest('.add'); if(!b)return;
+  const id=b.dataset.id; cart[id]=(cart[id]||0)+1; save();
+  // fly-to-cart
+  const r=b.getBoundingClientRect(), t=document.getElementById('cartBtn').getBoundingClientRect();
+  const f=document.createElement('div'); f.className='fly'; f.style.left=r.left+'px'; f.style.top=r.top+'px'; document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.left=t.left+2+'px';f.style.top=t.top+2+'px';f.style.transform='scale(.3)';f.style.opacity='.4'});
+  setTimeout(()=>{f.remove();renderCart();countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump')},800);
+  b.classList.add('ok'); b.innerHTML='✓'; setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'},1200);
+  toast('تمت الإضافة: '+P.find(x=>x.id==id).name);
+});
+const drawer=document.getElementById('drawer'),ov=document.getElementById('overlay');
+const openCart=()=>{drawer.classList.add('show');ov.classList.add('show')}, closeCart=()=>{drawer.classList.remove('show');ov.classList.remove('show')};
+document.getElementById('cartBtn').onclick=openCart; document.getElementById('closeCart').onclick=closeCart; ov.onclick=closeCart;
+document.getElementById('checkout').onclick=()=>{
+  let sub=0; const lines=Object.keys(cart).map((id,i)=>{const p=P.find(x=>x.id==id);sub+=p.price*cart[id];return `${i+1}. ${p.name} × ${cart[id]} = ${p.price*cart[id]} د.ع`;});
+  const ship=sub>=FREE_AT?0:SHIP;
+  const msg=`مرحباً صيدلية الأميرات 💙\nأود طلب:\n${lines.join('\n')}\n\nالمجموع: ${sub} د.ع\nالتوصيل: ${ship?ship+' د.ع':'مجاني'}\nالإجمالي: ${sub+ship} د.ع\n\nالاسم:\nالعنوان (كربلاء):`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+renderCart();
+
+/* ---------- Menu ---------- */
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+/* ---------- Typewriter ---------- */
+const phrases=['د. عادل أحمد','خريج صيدلة جامعة بغداد','الذي يشرح لك دواءك بوضوح','الذي تثق به عائلتك 💙'];
+let pi=0,ci=0,del=false; const ty=document.getElementById('typed');
+(function type(){const w=phrases[pi];ty.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,80)}else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}else{del=false;pi=(pi+1)%phrases.length;setTimeout(type,300)}})();
+
+/* ---------- Counters ---------- */
+function countUp(el){const to=+el.dataset.to,short=el.dataset.short;let s=null;
+  const step=t=>{if(!s)s=t;const k=Math.min(1,(t-s)/2000),v=Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent= short&&v>=1000?(v/1000).toFixed(1).replace('.0','')+'K':v.toLocaleString('en');
+    if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  const sibs=[...e.target.parentElement.children].filter(x=>x.classList.contains('reveal'));
+  e.target.style.transitionDelay=Math.min(sibs.indexOf(e.target),6)*80+'ms';
+  e.target.classList.add('in');io.unobserve(e.target);
+  if(e.target.id==='chat'||e.target.querySelector('#chat'))playChat();
+}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Chat animation ---------- */
+let chatPlayed=false;
+function playChat(){if(chatPlayed)return;chatPlayed=true;
+  const ms=[...document.querySelectorAll('#chat .msg')],typing=document.getElementById('typing');let t=400;
+  ms.forEach(m=>{const isPh=m.classList.contains('ph');
+    if(isPh){setTimeout(()=>{typing.classList.add('show');m.parentNode.insertBefore(typing,m)},t);t+=1200;}
+    setTimeout(()=>{typing.classList.remove('show');m.classList.add('in')},t);t+=900;});
+}
+
+/* ---------- 3D tilt ---------- */
+function tilt(el,max){el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.transform=`perspective(900px) rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');});
+  el.addEventListener('mouseleave',()=>el.style.transform='');}
+if(matchMedia('(hover:hover)').matches){
+  tilt(document.getElementById('ownerCard'),14);
+  document.querySelectorAll('.product').forEach(p=>tilt(p,10));
+  document.querySelectorAll('.magnetic').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+  const g=document.getElementById('cursorGlow');addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+} else document.getElementById('cursorGlow').style.display='none';
+
+/* ---------- Particle background (floating capsules & crosses) ---------- */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,parts=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+size();addEventListener('resize',size);
+const N=innerWidth<600?18:34;
+for(let i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),s:(6+Math.random()*10)*devicePixelRatio,a:Math.random()*6.28,va:(Math.random()-.5)*.01,vy:-(0.0002+Math.random()*0.0005),t:Math.random()<.6?'pill':'cross',o:.08+Math.random()*.18});
+let scrollY0=0;addEventListener('scroll',()=>scrollY0=scrollY,{passive:true});
+(function draw(){cx.clearRect(0,0,W,H);
+  parts.forEach(p=>{p.y+=p.vy;p.a+=p.va;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+    const px=p.x*W,py=((p.y-scrollY0*0.00008*p.s/10)%1.1+1.1)%1.1*H;
+    cx.save();cx.translate(px,py);cx.rotate(p.a);cx.globalAlpha=p.o;
+    if(p.t==='pill'){const w=p.s*2.4,h=p.s;cx.beginPath();cx.roundRect(-w/2,-h/2,w,h,h/2);cx.fillStyle='#4fa8ff';cx.fill();
+      cx.beginPath();cx.roundRect(0,-h/2,w/2,h,[0,h/2,h/2,0]);cx.fillStyle='#5ee6c8';cx.fill();}
+    else{const s=p.s,k=s/3;cx.fillStyle='#5ee6c8';cx.fillRect(-k/2,-s/2,k,s);cx.fillRect(-s/2,-k/2,s,k);}
+    cx.restore();});
+  requestAnimationFrame(draw);})();
+
+/* ---------- Header on scroll ---------- */
+addEventListener('scroll',()=>document.querySelector('header').style.top=scrollY>40?'8px':'14px',{passive:true});
+
+/* ---------- Boot ---------- */
+document.getElementById('yr').textContent=new Date().getFullYear();
+addEventListener('load',()=>setTimeout(()=>{
+  document.getElementById('loader').classList.add('done');document.body.classList.add('loaded');
+  document.querySelectorAll('.hero h1 .word').forEach((w,i)=>w.style.animationDelay=(.15+i*.14)+'s');
+  document.querySelectorAll('.count').forEach(countUp);
+},900));
+</script>
+</body>
+</html>
