@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الإدارة | صيدلية الأميرات</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a3a;--navy2:#11265a;--deep:#060f24;--teal:#5ee6c8;--sky:#4fa8ff;--mint:#a7f3d0;--glass:rgba(255,255,255,.06);--stroke:rgba(255,255,255,.12);--text:#e8f1ff;--muted:#9fb3d6;--danger:#ff5d7a;--grad:linear-gradient(135deg,#5ee6c8 0%,#4fa8ff 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal','Cairo',system-ui,sans-serif;background:var(--deep);color:var(--text);min-height:100vh;line-height:1.6;
+  background-image:radial-gradient(circle at 90% -10%,rgba(28,79,216,.45),transparent 45%),radial-gradient(circle at -10% 110%,rgba(18,165,148,.35),transparent 45%);background-attachment:fixed}
+h1,h2,h3,.btn,label b{font-family:'Cairo',sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:#fff;width:100%;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:14px;padding:13px 14px;outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(94,230,200,.12)}
+select option{background:var(--navy);color:#fff}
+textarea{resize:vertical;min-height:70px}
+a{color:var(--teal)}
+.hidden{display:none!important}
+.wrap{width:min(1100px,94%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad);color:var(--navy);box-shadow:0 10px 30px rgba(94,230,200,.3)}
+.btn-ghost{background:var(--glass);border:1px solid var(--stroke)}
+.btn-danger{background:rgba(255,93,122,.15);border:1px solid rgba(255,93,122,.4);color:#ffb3c1}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--stroke);border-radius:24px;padding:24px;backdrop-filter:blur(12px)}
+.err{color:#ffb3c1;font-size:.9rem;min-height:1.4em;margin-top:8px}
+.mode-note{font-size:.82rem;padding:10px 14px;border-radius:14px;background:rgba(255,201,77,.1);border:1px solid rgba(255,201,77,.35);color:#ffd877;margin-bottom:16px}
+
+/* ---------- Auth ---------- */
+#auth{min-height:100vh;display:grid;place-items:center;padding:24px}
+#auth .card{width:min(420px,100%);text-align:center}
+#auth img{width:86px;height:86px;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 6px rgba(94,230,200,.12)}
+#auth h1{font-size:1.5rem;font-weight:900}
+#auth p.sub{color:var(--muted);margin-bottom:20px}
+#auth form{display:flex;flex-direction:column;gap:12px;text-align:right}
+.pw{position:relative}
+.pw button{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.7;font-size:1.1rem}
+#auth .btn{width:100%;margin-top:6px}
+.back{display:inline-block;margin-top:16px;font-size:.9rem;color:var(--muted)}
+
+/* ---------- Dashboard ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(6,15,36,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--stroke)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cairo';font-weight:800}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand small{display:block;color:var(--muted);font-size:.75rem;font-weight:600;line-height:1}
+.bar .acts{display:flex;gap:8px}
+.icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--stroke);font-size:1.1rem;text-decoration:none;color:#fff}
+.hello{margin:26px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hello h1{font-size:clamp(1.4rem,4vw,2rem);font-weight:900}
+.hello p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat{padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--stroke)}
+.stat b{display:block;font-family:'Cairo';font-size:1.6rem;font-weight:900;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:start;padding-bottom:60px}
+
+/* photo picker */
+.shot{position:relative;aspect-ratio:1.25;border-radius:20px;border:2px dashed rgba(94,230,200,.45);background:rgba(94,230,200,.05);display:grid;place-items:center;overflow:hidden;margin-bottom:12px;cursor:pointer;transition:.25s}
+.shot:hover{background:rgba(94,230,200,.1)}
+.shot .ph{text-align:center;color:var(--mint)}
+.shot .ph div{font-size:3rem;line-height:1;margin-bottom:8px}
+.shot .ph b{font-family:'Cairo';display:block;font-size:1.1rem}
+.shot .ph span{font-size:.85rem;color:var(--muted)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.shot.busy::after{content:"جارِ تجهيز الصورة…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,15,36,.75);font-weight:700}
+.shot-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.shot-btns .btn{padding:11px 12px;font-size:.92rem}
+form#prod{display:flex;flex-direction:column;gap:12px}
+label b{display:block;font-size:.9rem;margin-bottom:6px}
+label b i{color:var(--danger);font-style:normal}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price-in{position:relative}
+.price-in input{padding-left:52px;direction:ltr;text-align:right}
+.price-in span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
+.switch{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--stroke)}
+.switch input{display:none}
+.switch i{width:48px;height:28px;border-radius:999px;background:#334155;position:relative;transition:.25s;flex:none}
+.switch i::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked+i{background:#22c55e}
+.switch input:checked+i::after{right:23px}
+.form-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.form-head h2{font-size:1.2rem;font-weight:800}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 12px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);font-size:.85rem;font-weight:700;color:var(--muted)}
+.chips button.on{background:var(--grad);color:var(--navy);border-color:transparent}
+
+/* list */
+.list-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.list-head h2{font-size:1.2rem;font-weight:800}
+.list-head input{max-width:260px;padding:10px 14px;border-radius:999px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{border-radius:20px;background:var(--glass);border:1px solid var(--stroke);overflow:hidden;display:flex;flex-direction:column;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.item .im{aspect-ratio:1.3;background:#fff;display:grid;place-items:center;position:relative}
+.item .im img{width:100%;height:100%;object-fit:contain}
+.item .im .noimg{color:#64748b;font-size:2.4rem}
+.item .st{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800;background:#22c55e;color:#fff}
+.item .st.off{background:#64748b}
+.item .bd{padding:12px;flex:1;display:flex;flex-direction:column;gap:2px}
+.item .br{color:var(--teal);font-size:.75rem;font-weight:800}
+.item h3{font-size:.98rem;font-weight:700;line-height:1.4}
+.item .pr{font-family:'Cairo';font-weight:900;margin-top:auto}
+.item .pr del{color:#8193b6;font-weight:600;font-size:.8rem;margin-inline-start:6px}
+.item .ac{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:0 12px 12px}
+.item .ac button{padding:8px;border-radius:12px;background:rgba(255,255,255,.07);font-weight:700;font-size:.85rem}
+.item .ac button:hover{background:rgba(94,230,200,.18)}
+.item .ac .del:hover{background:rgba(255,93,122,.25)}
+.empty{text-align:center;color:var(--muted);padding:50px 20px;border:1px dashed var(--stroke);border-radius:20px}
+.empty div{font-size:3rem}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.modal .card{width:min(400px,100%)}
+.modal h3{font-weight:800;margin-bottom:12px}
+.modal form{display:flex;flex-direction:column;gap:10px}
+.modal .btns{display:flex;gap:8px;margin-top:6px}
+.modal .btns .btn{flex:1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);z-index:60;padding:13px 20px;border-radius:16px;background:rgba(11,26,58,.95);border:1px solid rgba(94,230,200,.45);font-weight:700;transition:transform .4s cubic-bezier(.3,1.5,.5,1);max-width:92%;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast.bad{border-color:rgba(255,93,122,.6)}
+
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px}.stat b{font-size:1.3rem}.stat span{font-size:.75rem}
+  .card{padding:18px;border-radius:20px}
+  .items{grid-template-columns:1fr 1fr;gap:10px}
+  .item h3{font-size:.88rem}
+  .item .ac{grid-template-columns:1fr 1fr;}
+  .item .ac .del{grid-column:span 2}
+  .list-head input{max-width:none}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<section id="auth" class="hidden">
+  <div class="card">
+    <img src="assets/logo.png" alt="">
+    <div id="authModeNote" class="mode-note hidden">وضع التجربة: الحساب والمنتجات تُحفظ على هذا الجهاز فقط.</div>
+
+    <div id="setupBox" class="hidden">
+      <h1>مرحباً د. عادل 👋</h1>
+      <p class="sub">أنشئ اسم المستخدم وكلمة المرور الخاصة بلوحة إدارة الصيدلية</p>
+      <form id="setupForm" autocomplete="on">
+        <label><b>اسم المستخدم</b><input name="u" autocomplete="username" dir="ltr" placeholder="adil" required></label>
+        <label><b>كلمة المرور</b><div class="pw"><input name="p" type="password" autocomplete="new-password" dir="ltr" minlength="6" required><button type="button" class="eye">👁</button></div></label>
+        <label><b>تأكيد كلمة المرور</b><div class="pw"><input name="p2" type="password" autocomplete="new-password" dir="ltr" minlength="6" required><button type="button" class="eye">👁</button></div></label>
+        <button class="btn btn-primary">إنشاء الحساب والدخول</button>
+        <div class="err"></div>
+      </form>
+    </div>
+
+    <div id="loginBox" class="hidden">
+      <h1>لوحة الإدارة</h1>
+      <p class="sub">سجّل الدخول لإضافة الأدوية وتعديل الأسعار</p>
+      <form id="loginForm" autocomplete="on">
+        <label><b>اسم المستخدم</b><input name="u" autocomplete="username" dir="ltr" required></label>
+        <label><b>كلمة المرور</b><div class="pw"><input name="p" type="password" autocomplete="current-password" dir="ltr" required><button type="button" class="eye">👁</button></div></label>
+        <button class="btn btn-primary">دخول</button>
+        <div class="err"></div>
+      </form>
+    </div>
+    <a class="back" href="index.html">← العودة للمتجر</a>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dash" class="hidden">
+  <header><div class="wrap bar">
+    <div class="brand"><img src="assets/logo.png" alt=""><span>لوحة الإدارة<small>صيدلية الأميرات</small></span></div>
+    <div class="acts">
+      <a class="icon" href="index.html" target="_blank" title="عرض المتجر">🏪</a>
+      <button class="icon" id="pwBtn" title="تغيير كلمة المرور">🔑</button>
+      <button class="icon" id="logoutBtn" title="تسجيل الخروج">⎋</button>
+    </div>
+  </div></header>
+
+  <div class="wrap">
+    <div class="hello"><div><h1>أهلاً د. <span id="who"></span> 💙</h1><p>صوّر الدواء، اختر الماركة، ضع السعر — ويظهر فوراً في المتجر.</p></div></div>
+    <div id="dashModeNote" class="mode-note hidden">وضع التجربة: المنتجات محفوظة على هذا الجهاز فقط ولن يراها الزبائن على أجهزتهم. لنشرها للجميع اربط Firebase (راجع README).</div>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">٠</b><span>منتج</span></div>
+      <div class="stat"><b id="sIn">٠</b><span>متوفر</span></div>
+      <div class="stat"><b id="sOut">٠</b><span>نفذ</span></div>
+    </div>
+
+    <div class="grid">
+      <!-- form -->
+      <div class="card" id="formCard">
+        <div class="form-head"><h2 id="formTitle">➕ إضافة دواء جديد</h2><button class="btn btn-ghost hidden" id="cancelEdit" style="padding:7px 14px;font-size:.85rem">إلغاء التعديل</button></div>
+        <div class="shot" id="shot"><div class="ph"><div>📸</div><b>صوّر الدواء</b><span>اضغط هنا لفتح الكاميرا</span></div></div>
+        <div class="shot-btns">
+          <button type="button" class="btn btn-ghost" id="camBtn">📷 الكاميرا</button>
+          <button type="button" class="btn btn-ghost" id="galBtn">🖼️ من المعرض</button>
+        </div>
+        <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="galInput" accept="image/*" hidden>
+
+        <form id="prod">
+          <label><b>اسم الدواء <i>*</i></b><input name="name" placeholder="مثال: بنادول أدفانس 500 ملغ" required></label>
+          <label><b>الماركة / الشركة <i>*</i></b>
+            <select name="brand" id="brandSel" required></select>
+          </label>
+          <label id="brandOtherWrap" class="hidden"><b>اكتب اسم الماركة</b><input name="brandOther" dir="auto" placeholder="Brand name"></label>
+          <label><b>القسم <i>*</i></b><select name="cat" id="catSel" required></select></label>
+          <div class="row2">
+            <label><b>السعر <i>*</i></b><div class="price-in"><input name="price" type="number" inputmode="numeric" min="0" step="250" placeholder="5000" required><span>د.ع</span></div></label>
+            <label><b>السعر قبل الخصم</b><div class="price-in"><input name="old" type="number" inputmode="numeric" min="0" step="250" placeholder="اختياري"><span>د.ع</span></div></label>
+          </div>
+          <label><b>وصف مختصر</b><textarea name="desc" placeholder="مثال: مسكن للألم وخافض للحرارة — 24 قرص"></textarea></label>
+          <div><b style="font-family:Cairo;font-size:.9rem;display:block;margin-bottom:6px">شارة على المنتج</b>
+            <div class="chips" id="tagChips">
+              <button type="button" data-t="" class="on">بدون</button><button type="button" data-t="جديد">جديد</button><button type="button" data-t="خصم">خصم</button><button type="button" data-t="الأكثر مبيعاً">الأكثر مبيعاً</button>
+            </div></div>
+          <label class="switch"><span>متوفر في الصيدلية</span><input type="checkbox" name="inStock" checked><i></i></label>
+          <button class="btn btn-primary" id="saveBtn">💾 حفظ ونشر في المتجر</button>
+          <div class="err" id="formErr"></div>
+        </form>
+      </div>
+
+      <!-- list -->
+      <div>
+        <div class="list-head"><h2>📦 منتجاتي</h2><input id="q" placeholder="🔍 بحث…"></div>
+        <div class="items" id="items"></div>
+        <div class="empty hidden" id="empty"><div>💊</div><p>لا توجد منتجات بعد — صوّر أول دواء وأضفه من النموذج</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- change password -->
+<div class="modal hidden" id="pwModal"><div class="card">
+  <h3>🔑 تغيير كلمة المرور</h3>
+  <form id="pwForm">
+    <div class="pw"><input name="old" type="password" placeholder="كلمة المرور الحالية" dir="ltr" required autocomplete="current-password"><button type="button" class="eye">👁</button></div>
+    <div class="pw"><input name="p" type="password" placeholder="كلمة المرور الجديدة" dir="ltr" minlength="6" required autocomplete="new-password"><button type="button" class="eye">👁</button></div>
+    <div class="btns"><button class="btn btn-primary">حفظ</button><button type="button" class="btn btn-ghost" id="pwCancel">إلغاء</button></div>
+    <div class="err"></div>
+  </form>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = n => (+n||0).toLocaleString('ar-IQ');
+const show = (el, on) => el.classList.toggle('hidden', !on);
+function toast(t, bad){const el=$('#toast');el.textContent=t;el.classList.toggle('bad',!!bad);el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);}
+function busy(btn, on, txt){ if(on){btn._t=btn.innerHTML;btn.innerHTML=txt||'⏳ لحظة…';btn.disabled=true}else{btn.innerHTML=btn._t||btn.innerHTML;btn.disabled=false} }
+document.addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';});
+
+const demo = Store.mode === 'local';
+show($('#authModeNote'), demo); show($('#dashModeNote'), demo);
+
+/* ---------- auth flow ---------- */
+let products = [], editing = null, photo = '', tag = '';
+async function showAuth(){
+  show($('#dash'), false); show($('#auth'), true);
+  let exists = true;
+  try { exists = await Store.adminExists(); } catch(e) { toast('تعذّر الاتصال: '+e.message, true); }
+  show($('#setupBox'), !exists); show($('#loginBox'), exists);
+}
+function showDash(user){
+  show($('#auth'), false); show($('#dash'), true);
+  $('#who').textContent = user;
+  loadProducts();
+}
+Store.onAuth(u => u ? showDash(u) : showAuth());
+
+$('#setupForm').onsubmit = async e => {
+  e.preventDefault(); const f=e.target, err=f.querySelector('.err'), btn=f.querySelector('.btn'); err.textContent='';
+  if (f.p.value !== f.p2.value) { err.textContent='كلمتا المرور غير متطابقتين'; return; }
+  busy(btn,true);
+  try { await Store.createAdmin(f.u.value, f.p.value); if (demo) showDash(f.u.value.trim().toLowerCase()); toast('تم إنشاء الحساب 🎉'); }
+  catch(x){ err.textContent=x.message; } finally { busy(btn,false); }
+};
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault(); const f=e.target, err=f.querySelector('.err'), btn=f.querySelector('.btn'); err.textContent='';
+  busy(btn,true);
+  try { await Store.signIn(f.u.value, f.p.value); if (demo) showDash(f.u.value.trim().toLowerCase()); }
+  catch(x){ err.textContent=x.message; } finally { busy(btn,false); }
+};
+$('#logoutBtn').onclick = async () => { await Store.signOut(); if (demo) showAuth(); };
+$('#pwBtn').onclick = () => show($('#pwModal'), true);
+$('#pwCancel').onclick = () => show($('#pwModal'), false);
+$('#pwForm').onsubmit = async e => {
+  e.preventDefault(); const f=e.target, err=f.querySelector('.err'), btn=f.querySelector('.btn'); err.textContent='';
+  busy(btn,true);
+  try { await Store.changePassword(f.old.value, f.p.value); f.reset(); show($('#pwModal'), false); toast('تم تغيير كلمة المرور ✅'); }
+  catch(x){ err.textContent=x.message; } finally { busy(btn,false); }
+};
+
+/* ---------- form setup ---------- */
+$('#brandSel').innerHTML = '<option value="">— اختر الماركة —</option>' +
+  Store.BRANDS.map(b=>`<option>${esc(b)}</option>`).join('') + '<option value="__other">أخرى… (اكتبها)</option>';
+$('#catSel').innerHTML = Object.entries(Store.CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#brandSel').onchange = e => show($('#brandOtherWrap'), e.target.value === '__other');
+$('#tagChips').onclick = e => { const b=e.target.closest('button'); if(!b) return; setTag(b.dataset.t); };
+function setTag(t){ tag=t||''; document.querySelectorAll('#tagChips button').forEach(x=>x.classList.toggle('on', x.dataset.t===tag)); }
+
+/* ---------- photo: camera / gallery, resized & compressed ---------- */
+$('#shot').onclick = () => $('#camInput').click();
+$('#camBtn').onclick = () => $('#camInput').click();
+$('#galBtn').onclick = () => $('#galInput').click();
+['#camInput','#galInput'].forEach(id => $(id).onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const shot = $('#shot'); shot.classList.add('busy');
+  try { setPhoto(await compress(file)); } catch(x) { toast('تعذّر قراءة الصورة', true); }
+  shot.classList.remove('busy');
+});
+function setPhoto(data){
+  photo = data || '';
+  $('#shot').innerHTML = photo ? `<img src="${photo}" alt="">` : '<div class="ph"><div>📸</div><b>صوّر الدواء</b><span>اضغط هنا لفتح الكاميرا</span></div>';
+}
+function compress(file, max = 800){
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      const x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      let q = .78, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 250000 && q > .35) { q -= .08; d = c.toDataURL('image/jpeg', q); }   // keep each photo small (< ~250 KB)
+      URL.revokeObjectURL(url); resolve(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+    img.src = url;
+  });
+}
+
+/* ---------- save / edit / delete ---------- */
+function resetForm(){
+  $('#prod').reset(); editing = null; setPhoto(''); setTag(''); show($('#brandOtherWrap'), false);
+  $('#formTitle').textContent='➕ إضافة دواء جديد'; show($('#cancelEdit'), false); $('#formErr').textContent='';
+}
+$('#cancelEdit').onclick = resetForm;
+$('#prod').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, err = $('#formErr'); err.textContent='';
+  let brand = f.brand.value === '__other' ? f.brandOther.value.trim() : f.brand.value;
+  if (!brand) { err.textContent='اختر الماركة أو اكتبها'; return; }
+  const price = Math.round(+f.price.value), old = Math.round(+f.old.value || 0);
+  if (!(price > 0)) { err.textContent='أدخل سعراً صحيحاً'; return; }
+  if (!photo && !confirm('لم تضف صورة للدواء. هل تريد الحفظ بدون صورة؟')) return;
+  const p = { name:f.name.value.trim(), brand, cat:f.cat.value, price, old: old>price ? old : 0,
+              desc:f.desc.value.trim(), tag, inStock:f.inStock.checked, img:photo };
+  if (editing) p.id = editing;
+  const btn = $('#saveBtn'); busy(btn, true, '⏳ جارِ الحفظ…');
+  try { await Store.saveProduct(p); toast(editing ? 'تم تحديث المنتج ✅' : 'تمت إضافة المنتج للمتجر 🎉'); resetForm(); await loadProducts(); }
+  catch(x){ err.textContent = x.message; toast('لم يتم الحفظ', true); }
+  finally { busy(btn, false); }
+};
+function edit(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  const f = $('#prod'); editing = id;
+  f.name.value = p.name; f.cat.value = p.cat || 'meds'; f.price.value = p.price; f.old.value = p.old || '';
+  f.desc.value = p.desc || ''; f.inStock.checked = p.inStock !== false; setTag(p.tag); setPhoto(p.img);
+  if (Store.BRANDS.includes(p.brand)) { f.brand.value = p.brand; show($('#brandOtherWrap'), false); }
+  else { f.brand.value = '__other'; f.brandOther.value = p.brand; show($('#brandOtherWrap'), true); }
+  $('#formTitle').textContent='✏️ تعديل المنتج'; show($('#cancelEdit'), true);
+  $('#formCard').scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function toggleStock(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  try { await Store.saveProduct({ ...p, inStock: p.inStock === false }); await loadProducts(); toast(p.inStock===false?'أصبح متوفراً ✅':'تم وضعه كنافذ'); }
+  catch(x){ toast(x.message, true); }
+}
+async function del(id){
+  const p = products.find(x=>x.id===id); if(!p || !confirm(`حذف "${p.name}" من المتجر؟`)) return;
+  try { await Store.deleteProduct(id); if (editing===id) resetForm(); await loadProducts(); toast('تم الحذف'); }
+  catch(x){ toast(x.message, true); }
+}
+$('#items').onclick = e => {
+  const b = e.target.closest('button[data-a]'); if(!b) return;
+  const id = b.closest('.item').dataset.id;
+  ({edit, stock:toggleStock, del})[b.dataset.a](id);
+};
+
+/* ---------- list ---------- */
+async function loadProducts(){
+  try { products = await Store.listProducts(); } catch(x){ toast('تعذّر تحميل المنتجات: '+x.message, true); products = []; }
+  renderList();
+}
+function renderList(){
+  const q = $('#q').value.trim().toLowerCase();
+  const list = products.filter(p => !q || (p.name+' '+p.brand).toLowerCase().includes(q));
+  $('#items').innerHTML = list.map(p => `
+    <div class="item" data-id="${esc(p.id)}">
+      <div class="im">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:'<span class="noimg">💊</span>'}
+        <span class="st ${p.inStock===false?'off':''}">${p.inStock===false?'نفذ':'متوفر'}</span></div>
+      <div class="bd"><span class="br">${esc(p.brand)} · ${esc(Store.CATS[p.cat]||'')}</span><h3>${esc(p.name)}</h3>
+        <div class="pr">${ar(p.price)} د.ع${p.old?`<del>${ar(p.old)}</del>`:''}</div></div>
+      <div class="ac"><button data-a="edit">✏️ تعديل</button><button data-a="stock">${p.inStock===false?'✅ متوفر':'⛔ نفذ'}</button><button data-a="del" class="del">🗑️</button></div>
+    </div>`).join('');
+  show($('#empty'), !products.length);
+  $('#sTotal').textContent = ar(products.length);
+  $('#sIn').textContent = ar(products.filter(p=>p.inStock!==false).length);
+  $('#sOut').textContent = ar(products.filter(p=>p.inStock===false).length);
+}
+$('#q').oninput = renderList;
+</script>
+</body>
+</html>
