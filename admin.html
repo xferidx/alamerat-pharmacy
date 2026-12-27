@@ -128,6 +128,18 @@ label b i{color:var(--danger);font-style:normal}
 .toast.show{transform:translate(-50%,0)}
 .toast.bad{border-color:rgba(255,93,122,.6)}
 
+.forgot{display:block;margin-top:14px;font-size:.9rem;color:var(--teal);text-decoration:underline;width:100%}
+.extras{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
+.extras .ex{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--stroke)}
+.extras .ex img{width:100%;height:100%;object-fit:contain}
+.extras .ex button{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);font-size:.75rem;line-height:22px}
+.extras .addex{width:64px;height:64px;border-radius:14px;border:2px dashed rgba(94,230,200,.45);color:var(--mint);font-size:.72rem;font-weight:700;line-height:1.2}
+details.more{border:1px solid var(--stroke);border-radius:14px;padding:4px 14px;background:rgba(255,255,255,.03)}
+details.more summary{cursor:pointer;padding:10px 0;font-family:'Cairo';font-weight:700;font-size:.92rem;color:var(--mint)}
+details.more[open]{padding-bottom:14px}
+details.more label{display:block;margin-top:10px}
+.chips.multi button.on{background:var(--grad);color:var(--navy)}
+.danger-link{font-size:.82rem;color:#ffb3c1;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,93,122,.35)}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
 @media (max-width:520px){
   .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px}.stat b{font-size:1.3rem}.stat span{font-size:.75rem}
@@ -170,6 +182,7 @@ label b i{color:var(--danger);font-style:normal}
         <button class="btn btn-primary">دخول</button>
         <div class="err"></div>
       </form>
+      <button type="button" class="forgot" id="forgotBtn">نسيت اسم المستخدم أو كلمة المرور؟</button>
     </div>
     <a class="back" href="index.html">← العودة للمتجر</a>
   </div>
@@ -206,19 +219,27 @@ label b i{color:var(--danger);font-style:normal}
         </div>
         <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
         <input type="file" id="galInput" accept="image/*" hidden>
+        <input type="file" id="exInput" accept="image/*" hidden>
+        <div class="extras" id="extras"></div>
 
         <form id="prod">
           <label><b>اسم الدواء <i>*</i></b><input name="name" placeholder="مثال: بنادول أدفانس 500 ملغ" required></label>
+          <label><b>الاسم بالإنجليزية</b><input name="nameEn" dir="ltr" placeholder="Panadol Advance 500mg — 24 tablets"></label>
           <label><b>الماركة / الشركة <i>*</i></b>
             <select name="brand" id="brandSel" required></select>
           </label>
           <label id="brandOtherWrap" class="hidden"><b>اكتب اسم الماركة</b><input name="brandOther" dir="auto" placeholder="Brand name"></label>
           <label><b>القسم <i>*</i></b><select name="cat" id="catSel" required></select></label>
           <div class="row2">
-            <label><b>السعر <i>*</i></b><div class="price-in"><input name="price" type="number" inputmode="numeric" min="0" step="250" placeholder="5000" required><span>د.ع</span></div></label>
-            <label><b>السعر قبل الخصم</b><div class="price-in"><input name="old" type="number" inputmode="numeric" min="0" step="250" placeholder="اختياري"><span>د.ع</span></div></label>
+            <label><b>السعر <i>*</i></b><div class="price-in"><input name="price" type="number" inputmode="numeric" min="0" step="any" placeholder="5000" required><span>د.ع</span></div></label>
+            <label><b>السعر قبل الخصم</b><div class="price-in"><input name="old" type="number" inputmode="numeric" min="0" step="any" placeholder="اختياري"><span>د.ع</span></div></label>
           </div>
           <label><b>وصف مختصر</b><textarea name="desc" placeholder="مثال: مسكن للألم وخافض للحرارة — 24 قرص"></textarea></label>
+          <details class="more"><summary>➕ تفاصيل إضافية لصفحة المنتج (اختياري)</summary>
+            <label><b>كيفية الاستخدام</b><textarea name="usage" placeholder="مثال: قرص واحد كل ٦ ساعات بعد الأكل، بحد أقصى ٤ أقراص يومياً"></textarea></label>
+            <label><b>المحتويات والمكونات</b><textarea name="ingredients" placeholder="مثال: باراسيتامول 500 ملغ"></textarea></label>
+            <div style="margin-top:10px"><b style="font-family:Cairo;font-size:.9rem;display:block;margin-bottom:6px">تسوّق حسب الحاجة</b><div class="chips multi" id="needChips"></div></div>
+          </details>
           <div><b style="font-family:Cairo;font-size:.9rem;display:block;margin-bottom:6px">شارة على المنتج</b>
             <div class="chips" id="tagChips">
               <button type="button" data-t="" class="on">بدون</button><button type="button" data-t="جديد">جديد</button><button type="button" data-t="خصم">خصم</button><button type="button" data-t="الأكثر مبيعاً">الأكثر مبيعاً</button>
@@ -231,7 +252,7 @@ label b i{color:var(--danger);font-style:normal}
 
       <!-- list -->
       <div>
-        <div class="list-head"><h2>📦 منتجاتي</h2><input id="q" placeholder="🔍 بحث…"></div>
+        <div class="list-head"><h2>📦 منتجاتي</h2><input id="q" placeholder="🔍 بحث…"><button class="danger-link" id="delAllBtn">🗑️ حذف كل المنتجات</button></div>
         <div class="items" id="items"></div>
         <div class="empty hidden" id="empty"><div>💊</div><p>لا توجد منتجات بعد — صوّر أول دواء وأضفه من النموذج</p></div>
       </div>
@@ -248,6 +269,23 @@ label b i{color:var(--danger);font-style:normal}
     <div class="btns"><button class="btn btn-primary">حفظ</button><button type="button" class="btn btn-ghost" id="pwCancel">إلغاء</button></div>
     <div class="err"></div>
   </form>
+</div></div>
+
+<!-- forgot / reset -->
+<div class="modal hidden" id="resetModal"><div class="card">
+  <h3>🔓 نسيت بيانات الدخول؟</h3>
+  <div id="resetLocalBox">
+    <p style="color:var(--muted);font-size:.92rem;margin-bottom:14px">في وضع التجربة يُحفظ الحساب على هذا الجهاز فقط ولا يمكن استرجاع كلمة المرور. يمكنك حذف الحساب وإنشاء حساب جديد:</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-primary" id="resetKeep">إنشاء حساب جديد — مع الإبقاء على المنتجات</button>
+      <button class="btn btn-danger" id="resetAll">إنشاء حساب جديد — وحذف كل المنتجات والصور</button>
+      <button class="btn btn-ghost" data-close-modal>إلغاء</button>
+    </div>
+  </div>
+  <div id="resetLiveBox" class="hidden">
+    <p style="color:var(--muted);font-size:.92rem;margin-bottom:14px">لإعادة تعيين كلمة المرور: افتح لوحة Firebase ← Authentication ← Users، ثم أعد تعيين كلمة مرور حساب المدير (أو احذفه مع مستند <code>meta/admin</code> لتظهر شاشة إنشاء الحساب من جديد).</p>
+    <button class="btn btn-ghost" data-close-modal style="width:100%">حسناً</button>
+  </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -307,7 +345,39 @@ $('#pwForm').onsubmit = async e => {
   catch(x){ err.textContent=x.message; } finally { busy(btn,false); }
 };
 
+/* ---------- forgot / reset ---------- */
+$('#forgotBtn').onclick = () => { show($('#resetLocalBox'), demo); show($('#resetLiveBox'), !demo); show($('#resetModal'), true); };
+document.addEventListener('click', e => { if (e.target.closest('[data-close-modal]')) show($('#resetModal'), false); });
+function doReset(all){
+  if (all && !confirm('سيتم حذف حساب المدير وكل المنتجات وصورها من هذا الجهاز. متأكد؟')) return;
+  Store.resetLocal(all); show($('#resetModal'), false); toast(all ? 'تم حذف الحساب والمنتجات' : 'تم حذف الحساب — أنشئ حساباً جديداً'); showAuth();
+}
+$('#resetKeep').onclick = () => doReset(false);
+$('#resetAll').onclick = () => doReset(true);
+$('#delAllBtn').onclick = async () => {
+  if (!products.length) return toast('لا توجد منتجات');
+  if (!confirm(`حذف كل المنتجات (${ar(products.length)}) وصورها من المتجر؟`)) return;
+  try { await Store.deleteAllProducts(); resetForm(); await loadProducts(); toast('تم حذف كل المنتجات'); } catch(x){ toast(x.message, true); }
+};
+
 /* ---------- form setup ---------- */
+let needs = new Set(), extras = [];
+$('#needChips').innerHTML = Store.NEEDS.map(n=>`<button type="button" data-n="${n.k}">${n.e} ${n.n}</button>`).join('');
+$('#needChips').onclick = e => { const b=e.target.closest('button'); if(!b) return; const k=b.dataset.n; needs.has(k)?needs.delete(k):needs.add(k); paintNeeds(); };
+function paintNeeds(){ document.querySelectorAll('#needChips button').forEach(b=>b.classList.toggle('on', needs.has(b.dataset.n))); }
+function paintExtras(){
+  $('#extras').innerHTML = extras.map((src,i)=>`<div class="ex"><img src="${src}" alt=""><button type="button" data-rm="${i}">✕</button></div>`).join('') +
+    (extras.length < 3 ? '<button type="button" class="addex" id="addEx">➕ صورة إضافية</button>' : '');
+}
+$('#extras').onclick = e => {
+  const rm = e.target.closest('[data-rm]'); if (rm) { extras.splice(+rm.dataset.rm,1); paintExtras(); return; }
+  if (e.target.closest('#addEx')) $('#exInput').click();
+};
+$('#exInput').onchange = async e => {
+  const file = e.target.files[0]; e.target.value=''; if(!file) return;
+  try { extras.push(await compress(file, 640, 170000)); paintExtras(); } catch(x){ toast('تعذّر قراءة الصورة', true); }
+};
+paintExtras();
 $('#brandSel').innerHTML = '<option value="">— اختر الماركة —</option>' +
   Store.BRANDS.map(b=>`<option>${esc(b)}</option>`).join('') + '<option value="__other">أخرى… (اكتبها)</option>';
 $('#catSel').innerHTML = Object.entries(Store.CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -329,7 +399,7 @@ function setPhoto(data){
   photo = data || '';
   $('#shot').innerHTML = photo ? `<img src="${photo}" alt="">` : '<div class="ph"><div>📸</div><b>صوّر الدواء</b><span>اضغط هنا لفتح الكاميرا</span></div>';
 }
-function compress(file, max = 800){
+function compress(file, max = 800, limit = 250000){
   return new Promise((resolve, reject) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
@@ -337,7 +407,7 @@ function compress(file, max = 800){
       const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
       const x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
       let q = .78, d = c.toDataURL('image/jpeg', q);
-      while (d.length > 250000 && q > .35) { q -= .08; d = c.toDataURL('image/jpeg', q); }   // keep each photo small (< ~250 KB)
+      while (d.length > limit && q > .35) { q -= .08; d = c.toDataURL('image/jpeg', q); }   // keep each photo small (< ~250 KB)
       URL.revokeObjectURL(url); resolve(d);
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(); };
@@ -348,6 +418,7 @@ function compress(file, max = 800){
 /* ---------- save / edit / delete ---------- */
 function resetForm(){
   $('#prod').reset(); editing = null; setPhoto(''); setTag(''); show($('#brandOtherWrap'), false);
+  needs = new Set(); paintNeeds(); extras = []; paintExtras(); $('#prod details.more').open = false;
   $('#formTitle').textContent='➕ إضافة دواء جديد'; show($('#cancelEdit'), false); $('#formErr').textContent='';
 }
 $('#cancelEdit').onclick = resetForm;
@@ -359,7 +430,9 @@ $('#prod').onsubmit = async e => {
   if (!(price > 0)) { err.textContent='أدخل سعراً صحيحاً'; return; }
   if (!photo && !confirm('لم تضف صورة للدواء. هل تريد الحفظ بدون صورة؟')) return;
   const p = { name:f.name.value.trim(), brand, cat:f.cat.value, price, old: old>price ? old : 0,
-              desc:f.desc.value.trim(), tag, inStock:f.inStock.checked, img:photo };
+              desc:f.desc.value.trim(), tag, inStock:f.inStock.checked, img:photo,
+              nameEn:f.nameEn.value.trim(), usage:f.usage.value.trim(), ingredients:f.ingredients.value.trim(),
+              needs:[...needs], imgs:extras };
   if (editing) p.id = editing;
   const btn = $('#saveBtn'); busy(btn, true, '⏳ جارِ الحفظ…');
   try { await Store.saveProduct(p); toast(editing ? 'تم تحديث المنتج ✅' : 'تمت إضافة المنتج للمتجر 🎉'); resetForm(); await loadProducts(); }
@@ -371,6 +444,9 @@ function edit(id){
   const f = $('#prod'); editing = id;
   f.name.value = p.name; f.cat.value = p.cat || 'meds'; f.price.value = p.price; f.old.value = p.old || '';
   f.desc.value = p.desc || ''; f.inStock.checked = p.inStock !== false; setTag(p.tag); setPhoto(p.img);
+  f.nameEn.value = p.nameEn || ''; f.usage.value = p.usage || ''; f.ingredients.value = p.ingredients || '';
+  needs = new Set(p.needs || []); paintNeeds(); extras = [...(p.imgs || [])]; paintExtras();
+  $('#prod details.more').open = !!(p.usage || p.ingredients || (p.needs && p.needs.length));
   if (Store.BRANDS.includes(p.brand)) { f.brand.value = p.brand; show($('#brandOtherWrap'), false); }
   else { f.brand.value = '__other'; f.brandOther.value = p.brand; show($('#brandOtherWrap'), true); }
   $('#formTitle').textContent='✏️ تعديل المنتج'; show($('#cancelEdit'), true);

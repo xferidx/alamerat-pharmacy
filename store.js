@@ -14,6 +14,14 @@
     'Sensodyne','Oral-B','Colgate','OMRON','Accu-Chek','Contour'
   ];
   const CATS = { meds:'أدوية', vit:'فيتامينات', skin:'بشرة وتجميل', baby:'الأم والطفل', oral:'الفم والأسنان', dev:'أجهزة' };
+  // "shop by need" — the admin ticks these on a product; the store's need tiles use them
+  const NEEDS = [
+    {k:'focus', n:'زيادة التركيز', e:'🧠', cat:'vit'}, {k:'devices', n:'أجهزة الفحص', e:'🌡️', cat:'dev'},
+    {k:'elderly', n:'العناية بكبار السن', e:'👵', cat:'dev'}, {k:'hairloss', n:'مضاد تساقط الشعر', e:'💇', cat:'skin'},
+    {k:'teeth', n:'العناية بالأسنان', e:'🦷', cat:'oral'}, {k:'weight', n:'خسارة الوزن', e:'⚖️', cat:'vit'},
+    {k:'baby', n:'رعاية الطفل', e:'👶', cat:'baby'}, {k:'hair', n:'صحة الشعر', e:'💆', cat:'skin'},
+    {k:'bones', n:'الكسور والعظام', e:'🦴', cat:'vit'}, {k:'sleep', n:'يساعد على النوم', e:'😴', cat:'meds'}
+  ];
   const EMAIL_DOMAIN = '@alamerat-pharmacy.app';
   const LS_PRODUCTS = 'amirat_products', LS_ADMIN = 'amirat_admin', SS_SESSION = 'amirat_session';
 
@@ -49,7 +57,7 @@
 
   const Store = {
     mode: useFirebase ? 'firebase' : 'local',
-    BRANDS, CATS,
+    BRANDS, CATS, NEEDS,
 
     /* ---------- products ---------- */
     async listProducts() {
@@ -127,6 +135,21 @@
       if (a.pass !== await hash(a.username + ':' + oldPass)) throw new Error('كلمة المرور الحالية غير صحيحة');
       a.pass = await hash(a.username + ':' + newPass);
       localStorage.setItem(LS_ADMIN, JSON.stringify(a));
+    },
+    /* Demo mode only: forget the admin account on this device, optionally the products too.
+       (Live mode: reset the password from the Firebase console — see README.) */
+    resetLocal(alsoProducts) {
+      if (useFirebase) throw new Error('في الوضع المباشر تتم إعادة التعيين من لوحة Firebase');
+      localStorage.removeItem(LS_ADMIN); sessionStorage.removeItem(SS_SESSION);
+      if (alsoProducts) localStorage.removeItem(LS_PRODUCTS);
+    },
+    async deleteAllProducts() {
+      if (useFirebase) {
+        const snap = await db.collection('products').get();
+        await Promise.all(snap.docs.map(d => d.ref.delete()));
+        return;
+      }
+      localStorage.removeItem(LS_PRODUCTS);
     },
     async signOut() {
       if (useFirebase) return auth.signOut();
