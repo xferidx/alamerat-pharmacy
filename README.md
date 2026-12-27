@@ -4,7 +4,9 @@ An Arabic (RTL) e-commerce store for Al-Amirat Pharmacy, with an admin page wher
 
 | File | What it is |
 |---|---|
-| `index.html` | The store: products, cart, WhatsApp checkout, 3 themes, soft music |
+| `index.html` | **Main store** (app-style): category tiles, banner slider, pharmacist picks, shop-by-need grid, auto-scrolling best-selling and new-arrival rows, search, cart with WhatsApp checkout, bottom navigation |
+| `intro.html` | Introduction page about Dr. Adil Ahmed (the original animated site, with its 3 themes and soft music) |
+| `vendor/` | Animation libraries bundled locally: GSAP 3.15 + ScrollTrigger, Swiper 14 |
 | `admin.html` | Admin page: create username/password, photograph a medicine, choose its brand, set its price |
 | `store.js` | Shared data layer (Firebase, or this browser in demo mode) |
 | `config.js` | Settings: Firebase keys, WhatsApp number, delivery fee |
