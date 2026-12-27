@@ -257,6 +257,66 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fly{position:fixed;z-index:95;width:46px;height:46px;border-radius:50%;background:var(--pri) center/70% no-repeat;box-shadow:0 0 0 4px #fff,0 10px 24px rgba(15,179,166,.5);pointer-events:none}
 
+/* ================= Product details page ================= */
+.pd{position:fixed;inset:0;z-index:80;background:rgba(10,20,40,.45);opacity:0;visibility:hidden;transition:.3s}
+.pd.show{opacity:1;visibility:visible}
+.pd .page{position:absolute;inset-inline:0;bottom:0;top:5vh;width:min(760px,100%);margin-inline:auto;background:#fff;border-radius:30px 30px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .55s var(--ease);overflow:hidden}
+.pd.show .page{transform:none}
+.pd .grab{width:52px;height:5px;border-radius:5px;background:#d7dee5;margin:10px auto 0;flex:none}
+.pd .bar{position:absolute;top:22px;inset-inline:18px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+.pd .bar button{pointer-events:auto}
+.pd .back{width:50px;height:50px;border-radius:50%;border:2px solid var(--pri);color:var(--pri);background:#fff;display:grid;place-items:center}
+.pd .back svg{width:24px;height:24px}
+.pd .heart{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(16,40,80,.12);display:grid;place-items:center;color:var(--pri)}
+.pd .heart svg{width:28px;height:28px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pd .heart.on{color:var(--rose)}
+.pd .heart.on svg{fill:currentColor;transform:scale(1.15)}
+.pd .scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 20px 24px}
+.pd .gallery{margin:0 -20px;padding-top:70px}
+.pd .gallery .swiper-slide{height:clamp(280px,62vw,460px);display:grid;place-items:center;padding:10px 40px}
+.pd .gallery img{max-width:100%;max-height:100%;object-fit:contain}
+.pd .gallery .box{width:min(220px,52%);height:80%;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-shadow:18px 24px 40px rgba(0,0,0,.2),inset -12px 0 0 rgba(0,0,0,.1);transform:rotate(-4deg)}
+.pd .gallery .box .bn{font-family:'Cairo';font-weight:900;font-size:clamp(1.4rem,5vw,2rem);line-height:1.05;direction:ltr}
+.pd .gallery .box .bs{font-size:.85rem;font-weight:700;opacity:.85;margin-top:6px;direction:ltr}
+.pd .gallery .swiper-pagination{position:static;margin:8px 0 4px}
+.pd h1{font-size:clamp(1.35rem,4.6vw,1.8rem);font-weight:800;line-height:1.35;margin-top:10px}
+.pd h1.en{direction:ltr;text-align:right;font-family:'Tajawal','Cairo',sans-serif;font-weight:800}
+.pd .sub{color:#4b5563;font-size:1.05rem;margin-top:4px}
+.pd .prices{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px;flex-wrap:wrap}
+.pd .prices b{font-family:'Cairo';font-size:1.7rem;font-weight:800;color:var(--pri-d)}
+.pd .prices del{color:#9aa5b1;font-size:1.15rem;text-decoration-color:var(--rose)}
+.pd .prices .save{background:#fde8ec;color:var(--rose);font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.pd .stock{font-size:.9rem;font-weight:700;color:#16a34a}
+.pd .stock.no{color:#64748b}
+.pd .lbl{color:#374151;font-size:1rem;margin:18px 0 8px}
+.pd .tags{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pd .tag{padding:8px 18px;border-radius:999px;background:#eef1f4;color:#4b5563;font-weight:600}
+.pd .groups{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.pd details.grp{border:1.5px solid #edf1f4;border-radius:22px;background:#fff;box-shadow:0 4px 14px rgba(16,40,80,.04)}
+.pd details.grp summary{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;list-style:none;font-size:1.15rem;font-weight:600}
+.pd details.grp summary::-webkit-details-marker{display:none}
+.pd details.grp summary .gi{width:48px;height:48px;border-radius:14px;background:var(--pri-l);display:grid;place-items:center;color:var(--pri);flex:none;font-size:1.2rem}
+.pd details summary .chev{margin-inline-start:auto;color:var(--pri);transition:transform .3s}
+.pd details[open] summary .chev{transform:rotate(180deg)}
+.pd details.grp .in{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+.pd details.grp .in button{padding:8px 16px;border-radius:999px;background:var(--pri-ll);border:1.5px solid #d4f1ed;color:var(--pri-d);font-weight:700}
+.pd details.txt{border-bottom:1px solid transparent}
+.pd details.txt summary{display:flex;align-items:center;padding:14px 0;cursor:pointer;list-style:none;font-size:1.2rem;font-weight:600}
+.pd details.txt summary::-webkit-details-marker{display:none}
+.pd details.txt summary .chev{color:#b0b8c2}
+.pd details.txt .in{color:#4b5563;line-height:1.9;padding:0 0 14px;white-space:pre-line}
+.pd .divider{height:1px;background:var(--line);margin:10px 0}
+.pd .similar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pd .similar::-webkit-scrollbar{display:none}
+.pd .similar .pc{scroll-snap-align:start;width:clamp(200px,58vw,260px)}
+.pd .foot{flex:none;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 24px rgba(16,40,80,.06);display:flex;gap:12px;align-items:center}
+.pd .foot .qty{flex:none}
+.pd .foot .buy{flex:1;padding:17px;border-radius:20px;background:var(--pri);color:#fff;font-family:'Cairo';font-weight:800;font-size:1.25rem;box-shadow:0 10px 24px rgba(15,179,166,.35);transition:background .25s,transform .18s}
+.pd .foot .buy:active{transform:scale(.97)}
+.pd .foot .buy:disabled{background:#cbd5e1;box-shadow:none}
+.pd .foot .buy.ok{background:#16a34a}
+.pc{cursor:pointer}
+
 /* desktop */
 @media (min-width:900px){
   .cats{justify-content:center;flex-wrap:wrap;overflow:visible}
@@ -425,6 +485,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
   <div class="bd menu">
     <a href="intro.html"><i>👨‍⚕️</i>من نحن — د. عادل أحمد</a>
     <button data-open-cart><i>🛒</i>سلة التسوق</button>
+    <button data-open="fav"><i>❤️</i>المفضلة</button>
     <a href="https://wa.me/9647727711007" target="_blank" rel="noopener"><i>💬</i>راسلنا على واتساب</a>
     <a href="https://www.instagram.com/alamerat_pharmacy_karbala/" target="_blank" rel="noopener"><i>📸</i>تابعنا على إنستغرام</a>
     <a href="tel:07727711007"><i>📞</i>اتصل بنا: 0772 771 1007</a>
@@ -443,6 +504,19 @@ footer.foot a{color:var(--pri-d);font-weight:700}
   <div class="hd"><h3>الأقسام</h3><button class="x press" data-close>✕</button></div>
   <div class="bd menu" id="catsMenu"></div>
 </section>
+
+<!-- product details page -->
+<div class="pd" id="pd" aria-hidden="true">
+  <div class="page" role="dialog" aria-label="تفاصيل المنتج">
+    <div class="grab"></div>
+    <div class="bar">
+      <button class="back press" id="pdBack" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="heart press" id="pdFav" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+    </div>
+    <div class="scroll" id="pdScroll"></div>
+    <div class="foot"><div class="qty" id="pdQty"><button data-pq="1">+</button><b id="pdQn">١</b><button data-pq="-1">−</button></div><button class="buy" id="pdBuy">اضافة الى السلة</button></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -473,16 +547,12 @@ const CATS = [
   {k:'oral', n:'الفم والأسنان', e:'🦷', s:'الأسنان'},
   {k:'dev',  n:'الأجهزة الطبية', e:'🩺', s:'الأجهزة'},
 ];
-const NEEDS = [
-  {n:'زيادة التركيز', e:'🧠', cat:'vit'}, {n:'أجهزة الفحص', e:'🌡️', cat:'dev'}, {n:'العناية بكبار السن', e:'👵', cat:'dev'},
-  {n:'مضاد تساقط الشعر', e:'💇', cat:'skin'}, {n:'العناية بالأسنان', e:'🦷', cat:'oral'}, {n:'خسارة الوزن', e:'⚖️', cat:'vit'},
-  {n:'رعاية الطفل', e:'👶', cat:'baby'}, {n:'صحة الشعر', e:'💆', cat:'skin'}, {n:'الكسور والعظام', e:'🦴', cat:'vit'},
-  {n:'يساعد على النوم', e:'😴', cat:'meds'},
-];
+const NEEDS = Store.NEEDS;
 const DEMO = [
- {id:'d1',cat:'meds',brand:'Panadol',name:'بنادول أدفانس 500 ملغ — 24 قرص',price:3500,old:4500,c1:'#e11d48',c2:'#fff',fg:'#fff',sub:'Advance 500mg',tag:'الأكثر مبيعاً'},
+ {id:'d1',cat:'meds',brand:'Panadol',name:'بنادول أدفانس 500 ملغ — 24 قرص',nameEn:'PANADOL Advance 500mg — 24 Tablets',desc:'مسكن للألم وخافض للحرارة، سريع المفعول ولطيف على المعدة.',usage:'قرص إلى قرصين كل ٤–٦ ساعات عند الحاجة، بحد أقصى ٨ أقراص في اليوم. لا تتجاوز الجرعة.',ingredients:'باراسيتامول 500 ملغ.',price:3500,old:4500,c1:'#e11d48',c2:'#fff',fg:'#fff',sub:'Advance 500mg',tag:'الأكثر مبيعاً'},
  {id:'d2',cat:'skin',brand:'VICHY',name:'فيشي ميناريل 89 سيروم مقوّي 50 مل',price:38000,c1:'#0c4a6e',c2:'#38bdf8',fg:'#fff',sub:'Minéral 89',tag:'الأكثر مبيعاً'},
- {id:'d3',cat:'skin',brand:'CeraVe',name:'سيرافي غسول مرطب للبشرة 236 مل',price:21000,old:24000,c1:'#f8fafc',c2:'#0284c7',fg:'#0369a1',sub:'Hydrating Cleanser',tag:'الأكثر مبيعاً'},
+ {id:'d3',cat:'skin',brand:'CeraVe',name:'سيرافي غسول مرطب للبشرة 236 مل',nameEn:'CERAVE Hydrating Cleanser For Normal To Dry Skin 236ml',price:21000,old:24000,c1:'#f8fafc',c2:'#0284c7',fg:'#0369a1',sub:'Hydrating Cleanser',tag:'الأكثر مبيعاً',needs:['hair'],
+   desc:'غسول لطيف يرطّب البشرة وينظفها دون أن يزيل الحاجز الواقي، مناسب للبشرة العادية والجافة. خالٍ من العطور.',usage:'يوضع على البشرة المبللة ويدلّك بلطف ثم يُشطف بالماء. يُستخدم صباحاً ومساءً.',ingredients:'3 سيراميدات أساسية، حمض الهيالورونيك، غليسرين.'},
  {id:'d4',cat:'baby',brand:'Aptamil',name:'حليب أبتاميل 1 من الولادة — 400 غم',price:14000,c1:'#e0f2fe',c2:'#0c4a6e',fg:'#0c4a6e',sub:'Stage 1 · 400g',tag:'الأكثر مبيعاً'},
  {id:'d5',cat:'vit',brand:'Centrum',name:'سنتروم فيتامينات متعددة للبالغين 30 قرص',price:18000,old:22000,c1:'#1e293b',c2:'#f59e0b',fg:'#fbbf24',sub:'A to Zinc',tag:'الأكثر مبيعاً'},
  {id:'d6',cat:'skin',brand:'La Roche-Posay',name:'لاروش بوزيه أنثيليوس واقي شمس SPF50+',price:32000,c1:'#ffffff',c2:'#2563eb',fg:'#1d4ed8',sub:'Anthelios UVMune',tag:'الأكثر مبيعاً'},
@@ -521,7 +591,7 @@ function card(p, isNew){
 
 /* category tiles + needs + brands */
 $('#cats').innerHTML = CATS.map(c => `<button class="cat" data-cat="${c.cat||c.k}" data-title="${c.n}"><div class="tile"><div><i>${c.e}</i><em>${c.s}</em></div></div><b>${c.n}</b></button>`).join('');
-$('#needs').innerHTML = NEEDS.map((n,i) => `<button class="need c${i%3+1}" data-cat="${n.cat}" data-title="${n.n}"><span class="art">${n.e}</span><div class="card"><b>${n.n}</b></div></button>`).join('');
+$('#needs').innerHTML = NEEDS.map((n,i) => `<button class="need c${i%3+1}" data-need="${n.k}" data-title="${n.n}"><span class="art">${n.e}</span><div class="card"><b>${n.n}</b></div></button>`).join('');
 $('#catsMenu').innerHTML = CATS.map(c => `<button data-cat="${c.cat||c.k}" data-title="${c.n}"><i>${c.e}</i>${c.n}</button>`).join('');
 
 function renderBrands(){
@@ -597,7 +667,10 @@ function openList(opts){
 }
 function renderList(){
   const f = listFilter, q = f.q.trim().toLowerCase();
-  let list = P.filter(p => (f.cat === 'all' || p.cat === f.cat) && (!q || (p.name+' '+p.brand+' '+(p.desc||'')).toLowerCase().includes(q)));
+  let list = P.filter(p => (f.cat === 'all' || p.cat === f.cat) && (!q || (p.name+' '+(p.nameEn||'')+' '+p.brand+' '+(p.desc||'')).toLowerCase().includes(q)));
+  if (f.need) list = list.filter(p => matchesNeed(p, f.need));
+  if (f.brand) list = list.filter(p => p.brand === f.brand);
+  if (f.mode === 'fav') list = list.filter(p => favs.has(String(p.id)));
   if (f.mode === 'best') list = list.filter(p => p.tag === 'الأكثر مبيعاً');
   if (f.mode === 'new') list = list.filter(p => p.tag === 'جديد');
   if (f.mode === 'offers') list = list.filter(p => p.old && p.old > p.price);
@@ -611,10 +684,18 @@ function renderList(){
 $('#listSearch').addEventListener('input', e => { listFilter.q = e.target.value; renderList(); });
 $('#listChips').addEventListener('click', e => { const c = e.target.closest('[data-chip]'); if (!c) return; listFilter.cat = c.dataset.chip; renderList(); });
 
-const MODE_TITLES = {best:'الأكثر مبيعاً', new:'وصل حديثاً', offers:'العروض والخصومات', picks:'اختيارات الصيدلي'};
+const MODE_TITLES = {best:'الأكثر مبيعاً', new:'وصل حديثاً', offers:'العروض والخصومات', picks:'اختيارات الصيدلي', fav:'المفضلة'};
+function matchesNeed(p, k){
+  if (Array.isArray(p.needs) && p.needs.length) return p.needs.includes(k);
+  const n = NEEDS.find(x => x.k === k); return !!n && p.cat === n.cat;     // products without needs fall back to the category
+}
+let favs = new Set(JSON.parse(localStorage.getItem('amirat_favs') || '[]'));
+const saveFavs = () => localStorage.setItem('amirat_favs', JSON.stringify([...favs]));
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]');
   if (c && !c.closest('.rail')) { e.preventDefault(); openList({cat:c.dataset.cat, title:c.dataset.title || 'المنتجات'}); return; }
+  const nd = e.target.closest('[data-need]');
+  if (nd) { openList({need:nd.dataset.need, title:nd.dataset.title}); return; }
   const o = e.target.closest('[data-open]');
   if (o) { openList({mode:o.dataset.open, title:MODE_TITLES[o.dataset.open]}); return; }
   if (e.target.closest('[data-open-cart]')) { openCart(); }
@@ -677,6 +758,86 @@ $('#checkout').onclick = () => {
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 };
 
+/* ---------------- product details page ---------------- */
+let pdId = null, pdSwiper = null, pdQ = 1;
+const CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-add]')) return;
+  const c = e.target.closest('.pc[data-id]'); if (!c) return;
+  openDetail(c.dataset.id);
+});
+function openDetail(id){ if (location.hash !== '#p=' + id) location.hash = 'p=' + encodeURIComponent(id); else renderDetail(id); }
+function closeDetail(){ if (location.hash.startsWith('#p=')) history.back(); else hideDetail(); }
+function hideDetail(){ $('#pd').classList.remove('show'); $('#pd').setAttribute('aria-hidden','true'); pdId = null; if (!openSheet) document.body.style.overflow = ''; }
+addEventListener('hashchange', route);
+function route(){
+  const m = location.hash.match(/^#p=(.+)$/);
+  if (m) renderDetail(decodeURIComponent(m[1])); else hideDetail();
+}
+$('#pdBack').onclick = closeDetail;
+$('#pd').addEventListener('click', e => { if (e.target.id === 'pd') closeDetail(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && pdId) closeDetail(); });
+
+function renderDetail(id){
+  const p = P.find(x => String(x.id) === String(id)); if (!p) return hideDetail();
+  pdId = p.id; pdQ = 1;
+  const cat = CATS.find(c => c.k === p.cat);
+  const off = p.old && p.old > p.price ? p.old - p.price : 0;
+  const out = p.inStock === false;
+  const pics = [p.img, ...(p.imgs || [])].filter(Boolean);
+  const c = {c1:'#fff',c2:'#0fb3a6',fg:'#16306b',...p};
+  const slides = pics.length ? pics.map(src => `<div class="swiper-slide"><img src="${src}" alt="${esc(p.name)}"></div>`).join('')
+    : `<div class="swiper-slide"><div class="box" style="background:linear-gradient(150deg,${c.c1},${c.c1} 60%,${c.c2});color:${c.fg}"><div class="bn">${esc(p.brand)}</div><div class="bs">${esc(p.sub||'')}</div></div></div>`;
+  const tags = [p.tag === 'جديد' ? 'وصل حديثاً' : p.tag, off ? 'عرض' : '', cat ? cat.s : ''].filter(Boolean);
+  const needs = NEEDS.filter(n => matchesNeed(p, n.k));
+  const txt = (t, body) => body ? `<details class="txt"><summary>${t}${CHEV}</summary><div class="in">${esc(body)}</div></details>` : '';
+  const desc = p.desc || (p.sub ? `${p.name} — ${p.sub}` : '');
+  const similar = P.filter(x => x.id !== p.id && (x.cat === p.cat || x.brand === p.brand)).slice(0, 10);
+  $('#pdScroll').innerHTML = `
+    <div class="swiper gallery" id="pdGallery"><div class="swiper-wrapper">${slides}</div><div class="swiper-pagination"></div></div>
+    ${p.nameEn ? `<h1 class="en">${esc(p.nameEn)}</h1><div class="sub">${esc(p.name)}</div>` : `<h1>${esc(p.name)}</h1><div class="sub">${esc(p.brand)}</div>`}
+    <div class="prices"><b>${iqd(p.price)}</b>${p.old ? `<del>${iqd(p.old)}</del>` : ''}${off ? `<span class="save">وفّر ${iqd(off)}</span>` : ''}</div>
+    <div class="stock ${out?'no':''}">${out ? '⛔ نفذت الكمية حالياً' : '✅ متوفر — توصيل سريع لكل كربلاء'}</div>
+    ${tags.length ? `<div class="lbl">العلامات</div><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="groups">
+      ${cat ? `<details class="grp"><summary><span class="gi">🏷️</span>أقسام${CHEV}</summary><div class="in"><button data-cat="${cat.k}" data-title="${cat.n}">${cat.e} ${cat.n}</button></div></details>` : ''}
+      <details class="grp"><summary><span class="gi">🏷️</span>العلامات التجارية${CHEV}</summary><div class="in"><button data-brand="${esc(p.brand)}">${esc(p.brand)}</button></div></details>
+      ${needs.length ? `<details class="grp"><summary><span class="gi">🏷️</span>تسوّق حسب الحاجة${CHEV}</summary><div class="in">${needs.map(n=>`<button data-need="${n.k}" data-title="${n.n}">${n.e} ${n.n}</button>`).join('')}</div></details>` : ''}
+    </div>
+    ${txt('الوصف', desc)}${txt('كيفية الاستخدام', p.usage)}${txt('المحتويات والمكونات', p.ingredients)}
+    ${!p.usage && !p.ingredients ? txt('كيفية الاستخدام', 'استشر الصيدلاني قبل الاستخدام — راسلنا على واتساب ونجيبك فوراً.') : ''}
+    ${similar.length ? `<div class="divider"></div><div class="lbl">منتجات مشابهة</div><div class="similar">${similar.map(x=>card(x, x.tag==='جديد')).join('')}</div>` : ''}`;
+  $('#pdScroll').scrollTop = 0;
+  $('#pdFav').classList.toggle('on', favs.has(String(p.id)));
+  $('#pdQn').textContent = ar(pdQ);
+  const buy = $('#pdBuy'); buy.disabled = out; buy.textContent = out ? 'غير متوفر حالياً' : 'اضافة الى السلة'; buy.classList.remove('ok');
+  if (pdSwiper) pdSwiper.destroy(true, true);
+  pdSwiper = window.Swiper ? new Swiper('#pdGallery', {pagination:{el:'#pdGallery .swiper-pagination', clickable:true}, grabCursor:true, speed:500, zoom:false}) : null;
+  if (openSheet && openSheet.id !== 'listSheet') hide();
+  $('#pd').classList.add('show'); $('#pd').setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  if (window.gsap && !reduced) gsap.from('#pdScroll > *', {y:30, opacity:0, duration:.55, stagger:.05, ease:'power3.out', delay:.15, clearProps:'transform,opacity'});
+}
+$('#pdFav').onclick = () => {
+  if (pdId == null) return; const k = String(pdId);
+  favs.has(k) ? favs.delete(k) : favs.add(k); saveFavs();
+  $('#pdFav').classList.toggle('on', favs.has(k)); toast(favs.has(k) ? '❤️ أضيف إلى المفضلة' : 'أزيل من المفضلة');
+};
+$('#pdQty').onclick = e => { const b = e.target.closest('[data-pq]'); if (!b) return; pdQ = Math.max(1, Math.min(20, pdQ + +b.dataset.pq)); $('#pdQn').textContent = ar(pdQ); };
+$('#pdBuy').onclick = () => {
+  const p = P.find(x => x.id === pdId); if (!p || p.inStock === false) return;
+  cart[p.id] = (cart[p.id] || 0) + pdQ; saveCart(); renderCart();
+  const b = $('#pdBuy'); b.classList.add('ok'); b.textContent = `✓ أضيف ${ar(pdQ)} إلى السلة`;
+  window.gsap && gsap.fromTo('#cartBtn', {scale:1.3}, {scale:1, duration:.5, ease:'elastic.out(1,.4)'});
+  setTimeout(() => { b.classList.remove('ok'); b.textContent = 'اضافة الى السلة'; }, 1400);
+  toast('تمت الإضافة: ' + p.name);
+};
+// chips inside the details page open the product list
+$('#pdScroll').addEventListener('click', e => {
+  const br = e.target.closest('[data-brand]');
+  if (br) { const brand = br.dataset.brand; closeDetail(); setTimeout(() => openList({brand, title:brand}), 50); return; }
+  if (e.target.closest('[data-cat],[data-need]')) { closeDetail(); }
+}, true);
+
 /* ---------------- banners (Swiper) ---------------- */
 if (window.Swiper) {
   new Swiper('#banners', {
@@ -708,10 +869,8 @@ $('#yr').textContent = new Date().getFullYear();
 function renderAll(){ renderBrands(); renderRails(); renderCart(); }
 renderAll();
 Store.listProducts().then(list => {
-  if (!list.length) return;
-  P = list.map(p => ({...p, price:+p.price||0, old:+p.old||0}));
-  renderAll();
-}).catch(e => console.warn('products:', e));
+  if (list.length) { P = list.map(p => ({...p, price:+p.price||0, old:+p.old||0})); renderAll(); }
+}).catch(e => console.warn('products:', e)).finally(route);
 </script>
 </body>
 </html>
