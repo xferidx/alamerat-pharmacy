@@ -6,11 +6,12 @@
 <title>صيدلية الأميرات | متجر الأدوية ومنتجات العناية — كربلاء</title>
 <meta name="description" content="صيدلية الأميرات في كربلاء — أدوية أصلية، فيتامينات، منتجات العناية والتجميل والأم والطفل، توصيل سريع لجميع مناطق كربلاء.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="assets/logo.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="icon" href="assets/logo-192.webp">
+<link rel="apple-touch-icon" href="assets/logo-192.webp">
+<link rel="preload" as="image" href="assets/logo-192.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/swiper-bundle.min.css">
 <style>
 :root{
@@ -65,14 +66,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .all{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--pri-l);color:var(--pri-d);font-weight:800;font-family:'Cairo';font-size:.95rem}
 
 /* ================= Category tiles row ================= */
-.cats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 6px;scrollbar-width:none}
+.cats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 6px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cat{flex:none;width:104px;text-align:center;scroll-snap-align:start}
-.cat .tile{width:104px;height:104px;border-radius:30px;padding:8px;background:var(--pri-l);transition:transform .3s var(--ease)}
-.cat .tile div{width:100%;height:100%;border-radius:24px;background:linear-gradient(160deg,#5ccfc2,#2aa597);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.08)}
-.cat .tile i{font-style:normal;font-size:2.1rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.cat{flex:none;width:80px;text-align:center;scroll-snap-align:start}
+.cat .tile{width:80px;height:80px;border-radius:24px;padding:6px;background:var(--pri-l);transition:transform .3s var(--ease)}
+.cat .tile div{width:100%;height:100%;border-radius:19px;background:linear-gradient(160deg,#5ccfc2,#2aa597);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.08)}
+.cat .tile i{font-style:normal;font-size:1.8rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 .cat .tile em{font-style:normal;font-size:.66rem;font-weight:800;margin-top:6px;line-height:1.2;padding:0 4px}
-.cat b{display:block;margin-top:8px;font-family:'Cairo';font-weight:700;font-size:.92rem;line-height:1.3}
+.cat b{display:block;margin-top:6px;font-family:'Cairo';font-weight:700;font-size:.8rem;line-height:1.3;white-space:nowrap}
 .cat:active .tile{transform:scale(.93)}
 
 /* ================= Banner slider (Swiper) ================= */
@@ -144,30 +145,30 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* ================= Product rows (auto-moving right → left) ================= */
 .rail{overflow:hidden;margin-inline:-16px;padding:6px 0 18px;touch-action:pan-y;direction:ltr}
-.rail .track{display:flex;gap:16px;width:max-content;direction:ltr;padding-inline:16px;will-change:transform}
-.pc{direction:rtl;flex:none;width:clamp(178px,44vw,250px);background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1px solid #f0f3f6;padding:14px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.rail .track{display:flex;gap:10px;width:max-content;direction:ltr;padding-inline:16px;will-change:transform}
+.pc{direction:rtl;flex:none;width:clamp(148px,38vw,190px);background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(16,40,80,.07);border:1px solid #f0f3f6;padding:10px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
 .pc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,40,80,.14)}
-.pc::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--gold-l);top:-40px;left:-40px;opacity:.8}
+.pc::before{content:"";position:absolute;width:84px;height:84px;border-radius:50%;background:var(--gold-l);top:-30px;left:-30px;opacity:.8}
 .pc.new::before{background:var(--violet-l)}
-.pc .img{position:relative;aspect-ratio:1;display:grid;place-items:center;margin-bottom:10px;z-index:1}
+.pc .img{position:relative;aspect-ratio:1.15;display:grid;place-items:center;margin-bottom:6px;z-index:1}
 .pc .img img{width:88%;height:88%;object-fit:contain;transition:transform .5s var(--ease);mix-blend-mode:multiply}
 .pc:hover .img img{transform:scale(1.06)}
 .pc .box{width:62%;height:78%;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:10px 14px 24px rgba(0,0,0,.18),inset -8px 0 0 rgba(0,0,0,.1);transform:rotate(-5deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .pc:hover .box{transform:rotate(0) scale(1.05)}
-.pc .box .bn{font-family:'Cairo';font-weight:900;font-size:1.05rem;line-height:1.05;direction:ltr}
-.pc .box .bs{font-size:.62rem;font-weight:700;opacity:.85;margin-top:3px;direction:ltr}
-.pc .name{font-weight:600;font-size:1.02rem;line-height:1.4;height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;z-index:1}
-.pc .brandname{font-size:.75rem;color:var(--muted);font-weight:700;direction:ltr;text-align:right}
-.pc .price{display:flex;align-items:baseline;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
-.pc .price b{font-family:'Cairo';font-weight:800;font-size:1.25rem;color:var(--pri-d)}
-.pc .price del{color:#a2acb8;font-size:.9rem;text-decoration-color:var(--rose)}
-.pc .add{margin-top:auto;width:100%;padding:11px 8px;border-radius:16px;background:var(--pri);color:#fff;font-family:'Cairo';font-weight:800;font-size:1.05rem;box-shadow:0 8px 18px rgba(15,179,166,.3);transition:background .25s,transform .18s}
+.pc .box .bn{font-family:'Cairo';font-weight:800;font-size:.9rem;line-height:1.05;direction:ltr}
+.pc .box .bs{font-size:.55rem;font-weight:700;opacity:.85;margin-top:3px;direction:ltr}
+.pc .name{font-weight:600;font-size:.86rem;line-height:1.4;height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;z-index:1}
+.pc .brandname{font-size:.68rem;color:var(--muted);font-weight:700;direction:ltr;text-align:right}
+.pc .price{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.pc .price b{font-family:'Cairo';font-weight:800;font-size:1rem;color:var(--pri-d)}
+.pc .price del{color:#a2acb8;font-size:.75rem;text-decoration-color:var(--rose)}
+.pc .add{margin-top:auto;width:100%;padding:7px 6px;border-radius:12px;background:var(--pri);color:#fff;font-family:'Cairo';font-weight:700;font-size:.85rem;box-shadow:0 5px 12px rgba(15,179,166,.25);transition:background .25s,transform .18s}
 .pc .add:active{transform:scale(.96)}
 .pc .add.ok{background:#16a34a}
 .pc .add:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed}
-.pc .off{position:absolute;top:12px;right:12px;z-index:3;padding:3px 10px;border-radius:999px;background:var(--rose);color:#fff;font-size:.75rem;font-weight:800}
-.pc .sold{position:absolute;top:12px;right:12px;z-index:3;padding:3px 10px;border-radius:999px;background:#64748b;color:#fff;font-size:.75rem;font-weight:800}
-.burst{position:absolute;top:8px;left:8px;z-index:3;width:74px;height:74px;display:grid;place-items:center;color:#fff;font-weight:900;font-family:'Cairo';font-size:.95rem;animation:wobble 4s ease-in-out infinite}
+.pc .off{position:absolute;top:8px;right:8px;z-index:3;padding:2px 8px;border-radius:999px;background:var(--rose);color:#fff;font-size:.75rem;font-weight:800}
+.pc .sold{position:absolute;top:8px;right:8px;z-index:3;padding:2px 8px;border-radius:999px;background:#64748b;color:#fff;font-size:.75rem;font-weight:800}
+.burst{position:absolute;top:4px;left:4px;z-index:3;width:54px;height:54px;transform:scale(.8);display:grid;place-items:center;color:#fff;font-weight:900;font-family:'Cairo';font-size:.95rem;animation:wobble 4s ease-in-out infinite}
 .burst::before{content:"";position:absolute;inset:0;background:var(--violet);clip-path:polygon(50% 0,61% 16%,79% 9%,79% 28%,97% 31%,87% 47%,100% 61%,82% 68%,85% 87%,66% 84%,57% 100%,44% 86%,26% 95%,24% 76%,5% 72%,14% 55%,1% 40%,19% 32%,18% 13%,37% 17%);z-index:-1}
 .burst span{position:relative}
 @keyframes wobble{50%{transform:rotate(12deg) scale(1.05)}}
@@ -224,7 +225,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 16px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);font-weight:700;font-family:'Cairo';font-size:.9rem;color:#4b5563}
 .chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .grid .pc{width:auto}
 .empty{text-align:center;color:var(--muted);padding:50px 10px}
 .empty div{font-size:3rem}
@@ -256,6 +257,37 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:90;padding:12px 20px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.4s var(--ease);pointer-events:none;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fly{position:fixed;z-index:95;width:46px;height:46px;border-radius:50%;background:var(--pri) center/70% no-repeat;box-shadow:0 0 0 4px #fff,0 10px 24px rgba(15,179,166,.5);pointer-events:none}
+
+/* ================= Categories page (main → sub) ================= */
+.sheet.page{top:0;bottom:0;max-height:none;border-radius:0;width:100%;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+body:has(#catsSheet.show) .bnav{z-index:80}
+.cl{display:flex;flex-direction:column;gap:12px;width:min(760px,100%);margin-inline:auto}
+.cg{border:1.5px solid #e9eef2;border-radius:22px;background:#fff;box-shadow:0 3px 12px rgba(16,40,80,.04);transition:background .3s,border-color .3s}
+.cg-h{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;text-align:right}
+.cg-h .ci{width:58px;height:58px;border-radius:50%;background:var(--pri-ll);border:2px solid #d7f3ef;display:grid;place-items:center;font-size:1.7rem;flex:none}
+.cg-h b{flex:1;font-family:'Cairo';font-weight:700;font-size:1.12rem;color:#1f2937}
+.cg-h .cnt{min-width:38px;height:30px;padding:0 10px;border-radius:999px;background:var(--pri-l);color:var(--pri-d);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.cg-h .chev{color:#8b96a5;transition:transform .35s var(--ease)}
+.cg.open{background:var(--pri-ll);border-color:#9fe3da}
+.cg.open .cg-h b{color:var(--pri-d)}
+.cg.open .cg-h .cnt{background:var(--pri);color:#fff}
+.cg.open .cg-h .chev{transform:rotate(90deg);color:var(--pri)}
+.cg-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.cg.open .cg-b{grid-template-rows:1fr}
+.cg-b > div{overflow:hidden}
+.cg-b h4{font-family:'Cairo';font-weight:800;font-size:1.3rem;color:var(--pri-d);padding:4px 16px 8px}
+.subs{display:flex;gap:12px;overflow-x:auto;padding:0 14px 16px;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.sub{flex:none;width:96px;text-align:center}
+.sub .si{width:88px;height:88px;margin:0 auto;border-radius:50%;background:#fde4e8;display:grid;place-items:center;font-size:2.2rem;transition:transform .3s var(--ease);box-shadow:inset 0 -6px 14px rgba(0,0,0,.04)}
+.sub:nth-child(3n+2) .si{background:#e1f5f2}.sub:nth-child(3n) .si{background:#fff1d6}
+.sub.sub-all .si{background:var(--pri);color:#fff;font-size:1rem;font-weight:800;font-family:'Cairo'}
+.sub em{display:block;font-style:normal;font-weight:700;font-size:.8rem;margin-top:6px;line-height:1.3;color:#374151}
+.sub small{display:block;color:var(--muted);font-size:.7rem}
+.sub:active .si{transform:scale(.92)}
+.subchips{padding-top:0}
+.subchips .chip{padding:6px 13px;font-size:.82rem;background:#fff}
+.subchips .chip.on{background:var(--pri-l);border-color:var(--pri);color:var(--pri-d)}
 
 /* ================= Product details page ================= */
 .pd{position:fixed;inset:0;z-index:80;background:rgba(10,20,40,.45);opacity:0;visibility:hidden;transition:.3s}
@@ -308,7 +340,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 .pd .divider{height:1px;background:var(--line);margin:10px 0}
 .pd .similar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pd .similar::-webkit-scrollbar{display:none}
-.pd .similar .pc{scroll-snap-align:start;width:clamp(200px,58vw,260px)}
+.pd .similar .pc{scroll-snap-align:start;width:clamp(148px,40vw,190px)}
 .pd .foot{flex:none;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 24px rgba(16,40,80,.06);display:flex;gap:12px;align-items:center}
 .pd .foot .qty{flex:none}
 .pd .foot .buy{flex:1;padding:17px;border-radius:20px;background:var(--pri);color:#fff;font-family:'Cairo';font-weight:800;font-size:1.25rem;box-shadow:0 10px 24px rgba(15,179,166,.35);transition:background .25s,transform .18s}
@@ -342,7 +374,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 <!-- ================= Top bar ================= -->
 <header class="top" id="top">
   <div class="app">
-    <img class="logo" src="assets/logo.png" alt="صيدلية الأميرات">
+    <img class="logo" src="assets/logo-192.webp" alt="صيدلية الأميرات">
     <div class="title t">صيدلية الأميرات<small>AL-AMIRAT PHARMACY · كربلاء</small></div>
     <button class="round press" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="round press" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21.5 8H6"/></svg><span class="badge" id="cartCount">0</span></button>
@@ -359,27 +391,27 @@ footer.foot a{color:var(--pri-d);font-weight:700}
     <div class="swiper-wrapper">
       <div class="swiper-slide"><a class="ban" href="#" data-cat="baby">
         <div class="bg" style="background:linear-gradient(160deg,#eaf4ff,#d7e9fb 55%,#f4f8ff)"></div><div class="snow"></div>
-        <div class="txt"><div class="brandmark"><img src="assets/logo.png" alt="">صيدلية الأميرات</div><h3>العناية بالأم والطفل</h3><p>حليب، رضّاعات، وعناية لطيفة لبشرة طفلك</p><span class="cta">تسوّق الآن</span></div>
+        <div class="txt"><div class="brandmark"><img src="assets/logo-192.webp" alt="">صيدلية الأميرات</div><h3>العناية بالأم والطفل</h3><p>حليب، رضّاعات، وعناية لطيفة لبشرة طفلك</p><span class="cta">تسوّق الآن</span></div>
         <div class="art"><div class="pedestal"></div><span class="emo" style="bottom:22%;left:8%">🧸</span><span class="emo" style="bottom:26%;left:38%;font-size:clamp(2.4rem,10vw,5.5rem)">🍼</span><span class="emo" style="bottom:22%;left:66%">🧴</span><span class="emo" style="top:12%;left:30%;font-size:clamp(1.4rem,5vw,2.6rem)">❄️</span></div>
       </a></div>
       <div class="swiper-slide"><a class="ban" href="intro.html">
         <div class="bg" style="background:linear-gradient(150deg,#e6f8f6,#c9efe9 60%,#eef7ff)"></div><div class="glow" style="width:200px;height:200px;background:#5eead4;left:10%;top:10%"></div>
-        <div class="txt"><div class="brandmark"><img src="assets/logo.png" alt="">بإشراف الصيدلاني</div><h3>د. عادل أحمد</h3><p>خريج كلية الصيدلة — جامعة بغداد</p><span class="cta">تعرّف علينا</span></div>
-        <div class="photo"><img src="assets/owner.jpg" alt="د. عادل أحمد"></div>
+        <div class="txt"><div class="brandmark"><img src="assets/logo-192.webp" alt="">بإشراف الصيدلاني</div><h3>د. عادل أحمد</h3><p>خريج كلية الصيدلة — جامعة بغداد</p><span class="cta">تعرّف علينا</span></div>
+        <div class="photo"><img src="assets/owner-640.webp" alt="د. عادل أحمد" loading="lazy" decoding="async"></div>
       </a></div>
       <div class="swiper-slide"><a class="ban" href="#" data-cat="skin">
         <div class="bg" style="background:linear-gradient(150deg,#fff1f4,#fde2e8 55%,#fff7f0)"></div><div class="glow" style="width:180px;height:180px;background:#fbcfe8;left:12%;bottom:0"></div>
-        <div class="txt"><div class="brandmark"><img src="assets/logo.png" alt="">صيدلية الأميرات</div><h3>الجمال والعناية بالبشرة</h3><p>ماركات فرنسية وكورية أصلية ١٠٠٪</p><span class="cta">اكتشفي المجموعة</span></div>
+        <div class="txt"><div class="brandmark"><img src="assets/logo-192.webp" alt="">صيدلية الأميرات</div><h3>الجمال والعناية بالبشرة</h3><p>ماركات فرنسية وكورية أصلية ١٠٠٪</p><span class="cta">اكتشفي المجموعة</span></div>
         <div class="art"><div class="pedestal"></div><span class="emo" style="bottom:24%;left:10%">🧴</span><span class="emo" style="bottom:28%;left:40%;font-size:clamp(2.4rem,10vw,5.5rem)">✨</span><span class="emo" style="bottom:24%;left:68%">💄</span></div>
       </a></div>
       <div class="swiper-slide"><a class="ban" href="https://wa.me/9647727711007" target="_blank" rel="noopener">
         <div class="bg" style="background:linear-gradient(150deg,#eef2ff,#dfe6fb 55%,#f0fbff)"></div><div class="glow" style="width:200px;height:200px;background:#a5b4fc;left:8%;top:20%"></div>
-        <div class="txt"><div class="brandmark"><img src="assets/logo.png" alt="">صيدلية الأميرات</div><h3>توصيل سريع لكل كربلاء</h3><p>اطلب عبر واتساب: 0772 771 1007</p><span class="cta">اطلب الآن</span></div>
+        <div class="txt"><div class="brandmark"><img src="assets/logo-192.webp" alt="">صيدلية الأميرات</div><h3>توصيل سريع لكل كربلاء</h3><p>اطلب عبر واتساب: 0772 771 1007</p><span class="cta">اطلب الآن</span></div>
         <div class="art"><span class="emo" style="bottom:18%;left:24%;font-size:clamp(3rem,12vw,6.5rem)">🛵</span><span class="emo" style="top:18%;left:60%">📦</span></div>
       </a></div>
       <div class="swiper-slide"><a class="ban" href="#" data-cat="vit">
         <div class="bg" style="background:linear-gradient(150deg,#fff8e6,#fdecc0 55%,#fffaf0)"></div><div class="glow" style="width:200px;height:200px;background:#fcd34d;left:10%;top:10%"></div>
-        <div class="txt"><div class="brandmark"><img src="assets/logo.png" alt="">صيدلية الأميرات</div><h3>فيتامينات ومناعة</h3><p>لصحة يومية أقوى لكل العائلة</p><span class="cta">تسوّق الآن</span></div>
+        <div class="txt"><div class="brandmark"><img src="assets/logo-192.webp" alt="">صيدلية الأميرات</div><h3>فيتامينات ومناعة</h3><p>لصحة يومية أقوى لكل العائلة</p><span class="cta">تسوّق الآن</span></div>
         <div class="art"><div class="pedestal"></div><span class="emo" style="bottom:24%;left:12%">🍊</span><span class="emo" style="bottom:28%;left:42%;font-size:clamp(2.4rem,10vw,5.5rem)">💊</span><span class="emo" style="bottom:24%;left:70%">🍯</span></div>
       </a></div>
     </div>
@@ -394,7 +426,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
       <div class="en">PHARMACIST PICKS</div>
       <button class="go press" data-open="picks">اكتشف</button>
     </div>
-    <div class="faces"><img src="assets/owner.jpg" alt=""><img src="assets/owner-portrait.jpg" alt=""><img src="assets/logo.png" alt=""></div>
+    <div class="faces"><img src="assets/owner-200.webp" alt="" loading="lazy"><img src="assets/owner-portrait-200.webp" alt="" loading="lazy"><img src="assets/logo-192.webp" alt=""></div>
   </section>
 
   <!-- quick tiles -->
@@ -435,7 +467,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 
   <!-- intro link -->
   <a class="introcard press reveal" href="intro.html">
-    <img src="assets/owner-portrait.jpg" alt="">
+    <img src="assets/owner-portrait-200.webp" alt="" loading="lazy">
     <div><b>تعرّف على د. عادل أحمد</b><span>خريج صيدلة جامعة بغداد — قصة صيدلية الأميرات</span></div>
     <span class="arrow">‹</span>
   </a>
@@ -463,6 +495,7 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 <section class="sheet full" id="listSheet" aria-label="المنتجات">
   <div class="hd"><button class="x press" data-close>→</button><div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="listSearch" placeholder="ابحث عن دواء أو ماركة…" autocomplete="off"></div></div>
   <div class="chips" id="listChips"></div>
+  <div class="chips subchips" id="subChips"></div>
   <div class="bd"><h3 id="listTitle" style="font-weight:800;color:var(--navy);margin-bottom:12px"></h3><div class="grid" id="listGrid"></div><div class="empty hidden" id="listEmpty"><div>🔎</div><p>لا توجد نتائج — راسلنا على واتساب ونوفّر لك المنتج</p></div></div>
 </section>
 
@@ -499,10 +532,9 @@ footer.foot a{color:var(--pri-d);font-weight:700}
   <div class="bd"><div class="reward"><div class="big">🎁</div><b>نقاط الأميرات — قريباً</b><p>اجمع نقاطاً مع كل طلب واستبدلها بخصومات وهدايا من الصيدلية.</p></div></div>
 </section>
 
-<section class="sheet" id="catsSheet" aria-label="الأقسام">
-  <div class="grab"></div>
-  <div class="hd"><h3>الأقسام</h3><button class="x press" data-close>✕</button></div>
-  <div class="bd menu" id="catsMenu"></div>
+<section class="sheet page" id="catsSheet" aria-label="الأقسام">
+  <div class="hd"><img src="assets/logo-192.webp" alt="" width="40" height="40" style="border-radius:50%"><h3 style="flex:1">الأقسام</h3><button class="x press" id="catsSearch" aria-label="بحث">🔍</button><button class="x press" data-close>✕</button></div>
+  <div class="bd"><div class="cl" id="catsMenu"></div></div>
 </section>
 
 <!-- product details page -->
@@ -523,9 +555,10 @@ footer.foot a{color:var(--pri-d);font-weight:700}
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/swiper-bundle.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
+<script>/* load Firebase only once it's configured — demo mode skips ~300 KB */
+if ((window.AMIRAT_CONFIG && AMIRAT_CONFIG.firebase || {}).apiKey) ['app','firestore'].forEach(m =>
+  document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-' + m + '-compat.js"><\/script>'));</script>
 <script src="store.js"></script>
 <script>
 const CFG = window.AMIRAT_CONFIG || {};
@@ -538,39 +571,39 @@ const iqd = n => ar(n) + ' د.ع';
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------------- data ---------------- */
-const CATS = [
-  {k:'baby', n:'العناية بالأم والطفل', e:'🤱', s:'الأم والطفل'},
-  {k:'vit',  n:'الفيتامينات', e:'💊', s:'الفيتامينات'},
-  {k:'skin', n:'العناية بالبشرة', e:'🧴', s:'البشرة'},
-  {k:'kbeauty', n:'الجمال الكوري', e:'🇰🇷', s:'الجمال الكوري', cat:'skin'},
-  {k:'meds', n:'الأدوية', e:'🩹', s:'الأدوية'},
-  {k:'oral', n:'الفم والأسنان', e:'🦷', s:'الأسنان'},
-  {k:'dev',  n:'الأجهزة الطبية', e:'🩺', s:'الأجهزة'},
-];
+const TREE = Store.TREE;
+const SHORT = {meds:'الأدوية', vit:'الفيتامينات', skin:'البشرة', beauty:'التجميل', perfume:'العطور', hair:'الشعر', baby:'الأم والطفل', oral:'الأسنان', dev:'الأجهزة', food:'أطعمة صحية'};
+const CATS = TREE.map(c => ({k:c.k, n:c.n, e:c.e, s:SHORT[c.k] || c.n}));
 const NEEDS = Store.NEEDS;
 const DEMO = [
- {id:'d1',cat:'meds',brand:'Panadol',name:'بنادول أدفانس 500 ملغ — 24 قرص',nameEn:'PANADOL Advance 500mg — 24 Tablets',desc:'مسكن للألم وخافض للحرارة، سريع المفعول ولطيف على المعدة.',usage:'قرص إلى قرصين كل ٤–٦ ساعات عند الحاجة، بحد أقصى ٨ أقراص في اليوم. لا تتجاوز الجرعة.',ingredients:'باراسيتامول 500 ملغ.',price:3500,old:4500,c1:'#e11d48',c2:'#fff',fg:'#fff',sub:'Advance 500mg',tag:'الأكثر مبيعاً'},
- {id:'d2',cat:'skin',brand:'VICHY',name:'فيشي ميناريل 89 سيروم مقوّي 50 مل',price:38000,c1:'#0c4a6e',c2:'#38bdf8',fg:'#fff',sub:'Minéral 89',tag:'الأكثر مبيعاً'},
- {id:'d3',cat:'skin',brand:'CeraVe',name:'سيرافي غسول مرطب للبشرة 236 مل',nameEn:'CERAVE Hydrating Cleanser For Normal To Dry Skin 236ml',price:21000,old:24000,c1:'#f8fafc',c2:'#0284c7',fg:'#0369a1',sub:'Hydrating Cleanser',tag:'الأكثر مبيعاً',needs:['hair'],
+ {id:'d1',subcat:'pain',cat:'meds',brand:'Panadol',name:'بنادول أدفانس 500 ملغ — 24 قرص',nameEn:'PANADOL Advance 500mg — 24 Tablets',desc:'مسكن للألم وخافض للحرارة، سريع المفعول ولطيف على المعدة.',usage:'قرص إلى قرصين كل ٤–٦ ساعات عند الحاجة، بحد أقصى ٨ أقراص في اليوم. لا تتجاوز الجرعة.',ingredients:'باراسيتامول 500 ملغ.',price:3500,old:4500,c1:'#e11d48',c2:'#fff',fg:'#fff',sub:'Advance 500mg',tag:'الأكثر مبيعاً'},
+ {id:'d2',subcat:'serum',cat:'skin',brand:'VICHY',name:'فيشي ميناريل 89 سيروم مقوّي 50 مل',price:38000,c1:'#0c4a6e',c2:'#38bdf8',fg:'#fff',sub:'Minéral 89',tag:'الأكثر مبيعاً'},
+ {id:'d3',subcat:'cleanser',cat:'skin',brand:'CeraVe',name:'سيرافي غسول مرطب للبشرة 236 مل',nameEn:'CERAVE Hydrating Cleanser For Normal To Dry Skin 236ml',price:21000,old:24000,c1:'#f8fafc',c2:'#0284c7',fg:'#0369a1',sub:'Hydrating Cleanser',tag:'الأكثر مبيعاً',needs:['hair'],
    desc:'غسول لطيف يرطّب البشرة وينظفها دون أن يزيل الحاجز الواقي، مناسب للبشرة العادية والجافة. خالٍ من العطور.',usage:'يوضع على البشرة المبللة ويدلّك بلطف ثم يُشطف بالماء. يُستخدم صباحاً ومساءً.',ingredients:'3 سيراميدات أساسية، حمض الهيالورونيك، غليسرين.'},
- {id:'d4',cat:'baby',brand:'Aptamil',name:'حليب أبتاميل 1 من الولادة — 400 غم',price:14000,c1:'#e0f2fe',c2:'#0c4a6e',fg:'#0c4a6e',sub:'Stage 1 · 400g',tag:'الأكثر مبيعاً'},
- {id:'d5',cat:'vit',brand:'Centrum',name:'سنتروم فيتامينات متعددة للبالغين 30 قرص',price:18000,old:22000,c1:'#1e293b',c2:'#f59e0b',fg:'#fbbf24',sub:'A to Zinc',tag:'الأكثر مبيعاً'},
- {id:'d6',cat:'skin',brand:'La Roche-Posay',name:'لاروش بوزيه أنثيليوس واقي شمس SPF50+',price:32000,c1:'#ffffff',c2:'#2563eb',fg:'#1d4ed8',sub:'Anthelios UVMune',tag:'الأكثر مبيعاً'},
- {id:'d7',cat:'oral',brand:'Sensodyne',name:'سنسوداين معجون للأسنان الحساسة 75 مل',price:5000,c1:'#7e22ce',c2:'#fff',fg:'#fff',sub:'Repair & Protect',tag:'الأكثر مبيعاً'},
- {id:'d8',cat:'dev',brand:'OMRON',name:'جهاز ضغط أومرون M3 للذراع',price:65000,old:75000,c1:'#f1f5f9',c2:'#1e3a8a',fg:'#1e3a8a',sub:'M3 Comfort'},
- {id:'d9',cat:'skin',brand:'Bioderma',name:'بيوديرما سنسيبيو H2O ماء ميسيلار 250 مل',price:19000,c1:'#fce7f3',c2:'#ec4899',fg:'#be185d',sub:'Sensibio H2O',tag:'جديد'},
- {id:'d10',cat:'baby',brand:'Sebamed',name:'سيباميد كريم الحفاض للأطفال 100 مل',price:9500,c1:'#ffffff',c2:'#0d9488',fg:'#0f766e',sub:'Baby Diaper Rash',tag:'جديد'},
- {id:'d11',cat:'meds',brand:'Claritine',name:'كلاريتين 10 ملغ مضاد حساسية — 10 أقراص',price:5500,c1:'#0ea5e9',c2:'#fff',fg:'#fff',sub:'Loratadine 10mg',tag:'جديد'},
- {id:'d12',cat:'vit',brand:'Solgar',name:'سولگار فيتامين D3 5000 وحدة — 120 كبسولة',price:22000,c1:'#fbbf24',c2:'#78350f',fg:'#78350f',sub:'Vitamin D3',tag:'جديد'},
- {id:'d13',cat:'skin',brand:'Eucerin',name:'يوسيرين كريم مرطب للبشرة الجافة 75 مل',price:17000,c1:'#ffffff',c2:'#1e40af',fg:'#1e3a8a',sub:'UreaRepair 10%',tag:'جديد'},
- {id:'d14',cat:'dev',brand:'Accu-Chek',name:'جهاز سكر أكيو-تشيك مع 10 شرائط',price:35000,c1:'#14532d',c2:'#4ade80',fg:'#fff',sub:'Instant',tag:'جديد'},
- {id:'d15',cat:'oral',brand:'Corega',name:'كوريگا أقراص تنظيف أطقم الأسنان 30 قرص',price:8000,c1:'#ecfeff',c2:'#16a34a',fg:'#166534',sub:'3 Minute Tabs'},
- {id:'d16',cat:'vit',brand:'Omega 3',name:'أوميغا 3 زيت السمك 1000 ملغ — 60 كبسولة',price:16000,c1:'#0369a1',c2:'#7dd3fc',fg:'#fff',sub:'Fish Oil'},
+ {id:'d4',subcat:'milk',cat:'baby',brand:'Aptamil',name:'حليب أبتاميل 1 من الولادة — 400 غم',price:14000,c1:'#e0f2fe',c2:'#0c4a6e',fg:'#0c4a6e',sub:'Stage 1 · 400g',tag:'الأكثر مبيعاً'},
+ {id:'d5',subcat:'multi',cat:'vit',brand:'Centrum',name:'سنتروم فيتامينات متعددة للبالغين 30 قرص',price:18000,old:22000,c1:'#1e293b',c2:'#f59e0b',fg:'#fbbf24',sub:'A to Zinc',tag:'الأكثر مبيعاً'},
+ {id:'d6',subcat:'sun',cat:'skin',brand:'La Roche-Posay',name:'لاروش بوزيه أنثيليوس واقي شمس SPF50+',price:32000,c1:'#ffffff',c2:'#2563eb',fg:'#1d4ed8',sub:'Anthelios UVMune',tag:'الأكثر مبيعاً'},
+ {id:'d7',subcat:'paste',cat:'oral',brand:'Sensodyne',name:'سنسوداين معجون للأسنان الحساسة 75 مل',price:5000,c1:'#7e22ce',c2:'#fff',fg:'#fff',sub:'Repair & Protect',tag:'الأكثر مبيعاً'},
+ {id:'d8',subcat:'bp',cat:'dev',brand:'OMRON',name:'جهاز ضغط أومرون M3 للذراع',price:65000,old:75000,c1:'#f1f5f9',c2:'#1e3a8a',fg:'#1e3a8a',sub:'M3 Comfort'},
+ {id:'d9',subcat:'cleanser',cat:'skin',brand:'Bioderma',name:'بيوديرما سنسيبيو H2O ماء ميسيلار 250 مل',price:19000,c1:'#fce7f3',c2:'#ec4899',fg:'#be185d',sub:'Sensibio H2O',tag:'جديد'},
+ {id:'d10',subcat:'babycare',cat:'baby',brand:'Sebamed',name:'سيباميد كريم الحفاض للأطفال 100 مل',price:9500,c1:'#ffffff',c2:'#0d9488',fg:'#0f766e',sub:'Baby Diaper Rash',tag:'جديد'},
+ {id:'d11',subcat:'cold',cat:'meds',brand:'Claritine',name:'كلاريتين 10 ملغ مضاد حساسية — 10 أقراص',price:5500,c1:'#0ea5e9',c2:'#fff',fg:'#fff',sub:'Loratadine 10mg',tag:'جديد'},
+ {id:'d12',subcat:'vitd',cat:'vit',brand:'Solgar',name:'سولگار فيتامين D3 5000 وحدة — 120 كبسولة',price:22000,c1:'#fbbf24',c2:'#78350f',fg:'#78350f',sub:'Vitamin D3',tag:'جديد'},
+ {id:'d13',subcat:'moist',cat:'skin',brand:'Eucerin',name:'يوسيرين كريم مرطب للبشرة الجافة 75 مل',price:17000,c1:'#ffffff',c2:'#1e40af',fg:'#1e3a8a',sub:'UreaRepair 10%',tag:'جديد'},
+ {id:'d14',subcat:'sugar',cat:'dev',brand:'Accu-Chek',name:'جهاز سكر أكيو-تشيك مع 10 شرائط',price:35000,c1:'#14532d',c2:'#4ade80',fg:'#fff',sub:'Instant',tag:'جديد'},
+ {id:'d15',subcat:'dentures',cat:'oral',brand:'Corega',name:'كوريگا أقراص تنظيف أطقم الأسنان 30 قرص',price:8000,c1:'#ecfeff',c2:'#16a34a',fg:'#166534',sub:'3 Minute Tabs'},
+ {id:'d16',subcat:'omega',cat:'vit',brand:'Omega 3',name:'أوميغا 3 زيت السمك 1000 ملغ — 60 كبسولة',price:16000,c1:'#0369a1',c2:'#7dd3fc',fg:'#fff',sub:'Fish Oil'},
+ {id:'d17',subcat:'women',cat:'perfume',brand:'Lattafa',name:'لطافة يارا عطر نسائي 100 مل',price:28000,old:32000,c1:'#fbcfe8',c2:'#db2777',fg:'#831843',sub:'Yara EDP',tag:'الأكثر مبيعاً'},
+ {id:'d18',subcat:'men',cat:'perfume',brand:'Ajmal',name:'أجمل ووود عطر رجالي 100 مل',price:35000,c1:'#1f2937',c2:'#d4a373',fg:'#fde68a',sub:'Wisal Dhahab',tag:'جديد'},
+ {id:'d19',subcat:'mascara',cat:'beauty',brand:'Maybelline',name:'ميبلين ماسكارا لاش سنسيشنال',price:15000,c1:'#111827',c2:'#ec4899',fg:'#fff',sub:'Lash Sensational',tag:'جديد'},
+ {id:'d20',subcat:'lips',cat:'beauty',brand:'Essence',name:'إيسنس أحمر شفاه مات',price:6500,old:8000,c1:'#fecdd3',c2:'#e11d48',fg:'#9f1239',sub:'Matte Lipstick'},
+ {id:'d21',subcat:'hairloss',cat:'hair',brand:'Vichy Dercos',name:'فيشي ديركوس شامبو ضد التساقط 200 مل',price:24000,c1:'#e5e7eb',c2:'#111827',fg:'#111827',sub:'Energising',tag:'الأكثر مبيعاً'},
+ {id:'d22',subcat:'honey',cat:'food',brand:'Al Shifa',name:'عسل الشفاء الطبيعي 500 غم',price:12000,c1:'#fef3c7',c2:'#d97706',fg:'#78350f',sub:'Natural Honey'},
 ];
 let P = DEMO;
 
 /* ---------------- rendering helpers ---------------- */
-const PLUS_TXT = 'اضافة الى السلة';
+const PLUS_TXT = '+ أضف للسلة';
 function visual(p){
   if (p.img) return `<div class="img"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>`;
   const c = {c1:'#fff',c2:'#0fb3a6',fg:'#16306b',...p};
@@ -590,9 +623,30 @@ function card(p, isNew){
 }
 
 /* category tiles + needs + brands */
-$('#cats').innerHTML = CATS.map(c => `<button class="cat" data-cat="${c.cat||c.k}" data-title="${c.n}"><div class="tile"><div><i>${c.e}</i><em>${c.s}</em></div></div><b>${c.n}</b></button>`).join('');
+$('#cats').innerHTML = CATS.map(c => `<button class="cat" data-cat="${c.cat||c.k}" data-title="${c.n}"><div class="tile"><div><i>${c.e}</i></div></div><b>${c.s}</b></button>`).join('');
 $('#needs').innerHTML = NEEDS.map((n,i) => `<button class="need c${i%3+1}" data-need="${n.k}" data-title="${n.n}"><span class="art">${n.e}</span><div class="card"><b>${n.n}</b></div></button>`).join('');
-$('#catsMenu').innerHTML = CATS.map(c => `<button data-cat="${c.cat||c.k}" data-title="${c.n}"><i>${c.e}</i>${c.n}</button>`).join('');
+const CHEV_L = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>';
+function renderCatsMenu(){
+  const open = $('#catsMenu .cg.open'); const openK = open && open.dataset.k;
+  $('#catsMenu').innerHTML = TREE.map(c => {
+    const n = P.filter(p => p.cat === c.k).length;
+    const subs = c.subs.map(s => `<button class="sub" data-cat="${c.k}" data-sub="${s.k}" data-title="${s.n}"><span class="si">${s.e}</span><em>${s.n}</em><small>${ar(P.filter(p=>p.cat===c.k&&p.subcat===s.k).length)} منتج</small></button>`).join('');
+    return `<div class="cg${c.k===openK?' open':''}" data-k="${c.k}">
+      <button class="cg-h" aria-expanded="${c.k===openK}"><span class="ci">${c.e}</span><b>${c.n}</b><span class="cnt">${ar(n)}</span>${CHEV_L}</button>
+      <div class="cg-b"><div><h4>أقسام</h4><div class="subs"><button class="sub sub-all" data-cat="${c.k}" data-title="${c.n}"><span class="si">الكل</span><em>عرض الكل</em><small>${ar(n)} منتج</small></button>${subs}</div></div></div>
+    </div>`;
+  }).join('');
+}
+$('#catsMenu').addEventListener('click', e => {
+  const hd = e.target.closest('.cg-h'); if (!hd) return;
+  const g = hd.parentElement, was = g.classList.contains('open');
+  $$('#catsMenu .cg.open').forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded','false'); });
+  if (!was) { g.classList.add('open'); hd.setAttribute('aria-expanded','true');
+    if (window.gsap && !reduced) gsap.from(g.querySelectorAll('.sub'), {x:-30, opacity:0, duration:.45, stagger:.05, ease:'power3.out', delay:.1, clearProps:'transform,opacity'});
+    setTimeout(() => g.scrollIntoView({behavior:'smooth', block:'nearest'}), 300); }
+});
+$('#catsSearch').onclick = () => openList({title:'البحث', focus:true});
+renderCatsMenu();
 
 function renderBrands(){
   const names = [...new Set([...P.map(p=>p.brand), 'VICHY','CeraVe','La Roche-Posay','Bioderma','Aptamil','Centrum','Panadol','OMRON'])];
@@ -660,14 +714,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 let listFilter = {cat:'all', q:'', mode:null, title:''};
 const LIST_CHIPS = [{k:'all',n:'الكل'}, ...CATS.filter(c=>!c.cat).map(c=>({k:c.k,n:c.s}))];
 function openList(opts){
-  listFilter = {cat:'all', q:'', mode:null, title:'جميع المنتجات', ...opts};
+  listFilter = {cat:'all', sub:'', q:'', mode:null, title:'جميع المنتجات', ...opts};
   $('#listSearch').value = listFilter.q;
   renderList(); show('#listSheet');
   if (opts && opts.focus) setTimeout(()=>$('#listSearch').focus(), 350);
 }
 function renderList(){
   const f = listFilter, q = f.q.trim().toLowerCase();
-  let list = P.filter(p => (f.cat === 'all' || p.cat === f.cat) && (!q || (p.name+' '+(p.nameEn||'')+' '+p.brand+' '+(p.desc||'')).toLowerCase().includes(q)));
+  let list = P.filter(p => (f.cat === 'all' || p.cat === f.cat) && (!f.sub || p.subcat === f.sub) && (!q || (p.name+' '+(p.nameEn||'')+' '+p.brand+' '+(p.desc||'')).toLowerCase().includes(q)));
   if (f.need) list = list.filter(p => matchesNeed(p, f.need));
   if (f.brand) list = list.filter(p => p.brand === f.brand);
   if (f.mode === 'fav') list = list.filter(p => favs.has(String(p.id)));
@@ -676,13 +730,17 @@ function renderList(){
   if (f.mode === 'offers') list = list.filter(p => p.old && p.old > p.price);
   if (f.mode === 'picks') list = list.filter(p => p.tag === 'الأكثر مبيعاً' || (p.old && p.old > p.price));
   $('#listChips').innerHTML = LIST_CHIPS.map(c => `<button class="chip ${f.cat===c.k?'on':''}" data-chip="${c.k}">${c.n}</button>`).join('');
+  const tc = TREE.find(c => c.k === f.cat);
+  $('#subChips').innerHTML = tc ? `<button class="chip ${!f.sub?'on':''}" data-subchip="">كل ${esc(tc.n)}</button>` + tc.subs.map(s => `<button class="chip ${f.sub===s.k?'on':''}" data-subchip="${s.k}">${s.e} ${s.n}</button>`).join('') : '';
+  $('#subChips').classList.toggle('hidden', !tc);
   $('#listTitle').textContent = `${f.title} (${ar(list.length)})`;
   $('#listGrid').innerHTML = list.map(p => card(p, p.tag==='جديد')).join('');
   $('#listEmpty').classList.toggle('hidden', list.length > 0);
   if (window.gsap && !reduced) gsap.from('#listGrid .pc', {y:24, opacity:0, duration:.45, stagger:.04, ease:'power2.out', clearProps:'all'});
 }
 $('#listSearch').addEventListener('input', e => { listFilter.q = e.target.value; renderList(); });
-$('#listChips').addEventListener('click', e => { const c = e.target.closest('[data-chip]'); if (!c) return; listFilter.cat = c.dataset.chip; renderList(); });
+$('#listChips').addEventListener('click', e => { const c = e.target.closest('[data-chip]'); if (!c) return; listFilter.cat = c.dataset.chip; listFilter.sub = ''; if (!listFilter.mode && !listFilter.need && !listFilter.brand) listFilter.title = c.dataset.chip === 'all' ? 'جميع المنتجات' : Store.CATS[c.dataset.chip]; renderList(); });
+$('#subChips').addEventListener('click', e => { const c = e.target.closest('[data-subchip]'); if (!c) return; listFilter.sub = c.dataset.subchip; listFilter.title = Store.subName(listFilter.cat, listFilter.sub) || Store.CATS[listFilter.cat] || listFilter.title; renderList(); });
 
 const MODE_TITLES = {best:'الأكثر مبيعاً', new:'وصل حديثاً', offers:'العروض والخصومات', picks:'اختيارات الصيدلي', fav:'المفضلة'};
 function matchesNeed(p, k){
@@ -693,7 +751,7 @@ let favs = new Set(JSON.parse(localStorage.getItem('amirat_favs') || '[]'));
 const saveFavs = () => localStorage.setItem('amirat_favs', JSON.stringify([...favs]));
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]');
-  if (c && !c.closest('.rail')) { e.preventDefault(); openList({cat:c.dataset.cat, title:c.dataset.title || 'المنتجات'}); return; }
+  if (c && !c.closest('.rail')) { e.preventDefault(); openList({cat:c.dataset.cat, sub:c.dataset.sub || '', title:c.dataset.title || 'المنتجات'}); return; }
   const nd = e.target.closest('[data-need]');
   if (nd) { openList({need:nd.dataset.need, title:nd.dataset.title}); return; }
   const o = e.target.closest('[data-open]');
@@ -800,7 +858,7 @@ function renderDetail(id){
     <div class="stock ${out?'no':''}">${out ? '⛔ نفذت الكمية حالياً' : '✅ متوفر — توصيل سريع لكل كربلاء'}</div>
     ${tags.length ? `<div class="lbl">العلامات</div><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="groups">
-      ${cat ? `<details class="grp"><summary><span class="gi">🏷️</span>أقسام${CHEV}</summary><div class="in"><button data-cat="${cat.k}" data-title="${cat.n}">${cat.e} ${cat.n}</button></div></details>` : ''}
+      ${cat ? `<details class="grp"><summary><span class="gi">🏷️</span>أقسام${CHEV}</summary><div class="in"><button data-cat="${cat.k}" data-title="${cat.n}">${cat.e} ${cat.n}</button>${p.subcat && Store.subName(p.cat,p.subcat) ? `<button data-cat="${cat.k}" data-sub="${p.subcat}" data-title="${Store.subName(p.cat,p.subcat)}">${Store.subName(p.cat,p.subcat)}</button>` : ''}</div></details>` : ''}
       <details class="grp"><summary><span class="gi">🏷️</span>العلامات التجارية${CHEV}</summary><div class="in"><button data-brand="${esc(p.brand)}">${esc(p.brand)}</button></div></details>
       ${needs.length ? `<details class="grp"><summary><span class="gi">🏷️</span>تسوّق حسب الحاجة${CHEV}</summary><div class="in">${needs.map(n=>`<button data-need="${n.k}" data-title="${n.n}">${n.e} ${n.n}</button>`).join('')}</div></details>` : ''}
     </div>
@@ -869,7 +927,7 @@ $('#yr').textContent = new Date().getFullYear();
 function renderAll(){ renderBrands(); renderRails(); renderCart(); }
 renderAll();
 Store.listProducts().then(list => {
-  if (list.length) { P = list.map(p => ({...p, price:+p.price||0, old:+p.old||0})); renderAll(); }
+  if (list.length) { P = list.map(p => ({...p, price:+p.price||0, old:+p.old||0})); renderAll(); renderCatsMenu(); }
 }).catch(e => console.warn('products:', e)).finally(route);
 </script>
 </body>

@@ -13,7 +13,37 @@
     'Eucerin','Avène','Nivea','Aptamil','Similac','Bebelac',"Johnson's",'Sebamed','Pampers','Corega',
     'Sensodyne','Oral-B','Colgate','OMRON','Accu-Chek','Contour'
   ];
-  const CATS = { meds:'أدوية', vit:'فيتامينات', skin:'بشرة وتجميل', baby:'الأم والطفل', oral:'الفم والأسنان', dev:'أجهزة' };
+  // Main categories → subcategories. Products store `cat` (main key) and optionally `subcat` (sub key).
+  const TREE = [
+    {k:'meds', n:'الأدوية', e:'💊', subs:[
+      {k:'pain', n:'مسكنات وخافض حرارة', e:'🤕'}, {k:'antibiotic', n:'مضادات حيوية', e:'🦠'},
+      {k:'cold', n:'البرد والحساسية', e:'🤧'}, {k:'stomach', n:'المعدة والهضم', e:'🫃'},
+      {k:'chronic', n:'الضغط والسكر', e:'❤️‍🩹'}]},
+    {k:'vit', n:'فيتامينات ومكملات غذائية', e:'🍊', subs:[
+      {k:'multi', n:'فيتامينات متعددة', e:'💊'}, {k:'vitd', n:'فيتامين د', e:'☀️'},
+      {k:'omega', n:'أوميغا 3', e:'🐟'}, {k:'immune', n:'المناعة', e:'🛡️'}, {k:'iron', n:'حديد وكالسيوم', e:'🦴'}]},
+    {k:'skin', n:'العناية بالبشرة', e:'🧴', subs:[
+      {k:'cleanser', n:'غسول', e:'🫧'}, {k:'moist', n:'مرطبات', e:'💧'}, {k:'sun', n:'واقي شمس', e:'☀️'},
+      {k:'serum', n:'سيروم', e:'✨'}, {k:'acne', n:'حب الشباب', e:'🔴'}, {k:'kbeauty', n:'الجمال الكوري', e:'🇰🇷'}]},
+    {k:'beauty', n:'مستحضرات التجميل', e:'💄', subs:[
+      {k:'mascara', n:'ماسكارا', e:'👁️'}, {k:'makeup', n:'مكياج', e:'🎨'}, {k:'eyeliner', n:'أقلام العين', e:'✏️'},
+      {k:'lips', n:'الشفاه', e:'💋'}, {k:'nails', n:'الأظافر', e:'💅'}]},
+    {k:'perfume', n:'العطور', e:'🌸', subs:[
+      {k:'women', n:'عطور نسائية', e:'👩'}, {k:'men', n:'عطور رجالية', e:'👨'}, {k:'deo', n:'مزيلات العرق', e:'🌿'}]},
+    {k:'hair', n:'العناية بالشعر', e:'💇', subs:[
+      {k:'shampoo', n:'شامبو وبلسم', e:'🧴'}, {k:'hairloss', n:'تساقط الشعر', e:'🪮'}, {k:'oils', n:'زيوت وسيروم الشعر', e:'🫒'}]},
+    {k:'baby', n:'العناية بالأم والطفل', e:'🤱', subs:[
+      {k:'milk', n:'حليب الأطفال', e:'🍼'}, {k:'diapers', n:'الحفاضات', e:'🧷'},
+      {k:'babycare', n:'عناية الطفل', e:'🧸'}, {k:'mom', n:'الحمل والرضاعة', e:'🤰'}]},
+    {k:'oral', n:'الفم والأسنان', e:'🦷', subs:[
+      {k:'paste', n:'معجون الأسنان', e:'🪥'}, {k:'brush', n:'فرش الأسنان', e:'🪥'}, {k:'dentures', n:'أطقم الأسنان', e:'😁'}]},
+    {k:'dev', n:'أجهزة ومعدات طبية', e:'🩺', subs:[
+      {k:'bp', n:'أجهزة الضغط', e:'💓'}, {k:'sugar', n:'أجهزة السكر', e:'🩸'},
+      {k:'thermo', n:'موازين الحرارة', e:'🌡️'}, {k:'firstaid', n:'الإسعافات الأولية', e:'🩹'}]},
+    {k:'food', n:'أطعمة صحية وعضوية', e:'🍯', subs:[
+      {k:'honey', n:'عسل طبيعي', e:'🍯'}, {k:'sugarfree', n:'بدائل السكر', e:'🍬'}, {k:'snacks', n:'سناكس صحية', e:'🥜'}]},
+  ];
+  const CATS = Object.fromEntries(TREE.map(c => [c.k, c.n]));
   // "shop by need" — the admin ticks these on a product; the store's need tiles use them
   const NEEDS = [
     {k:'focus', n:'زيادة التركيز', e:'🧠', cat:'vit'}, {k:'devices', n:'أجهزة الفحص', e:'🌡️', cat:'dev'},
@@ -57,7 +87,8 @@
 
   const Store = {
     mode: useFirebase ? 'firebase' : 'local',
-    BRANDS, CATS, NEEDS,
+    BRANDS, CATS, TREE, NEEDS,
+    subName(cat, sub) { const c = TREE.find(x => x.k === cat); const s = c && c.subs.find(x => x.k === sub); return s ? s.n : ''; },
 
     /* ---------- products ---------- */
     async listProducts() {
